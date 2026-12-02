@@ -22,10 +22,37 @@ public class AgentChannelService(
     SshKeyService sshKeyService,
     UfwService ufwService,
     AgentChannelConnection connection,
-    ILogger<AgentChannelService> logger)
+    ILogger<AgentChannelService> logger,
+    TimeProvider? timeProvider = null)
     : IConsumer<DstatResult[]>
 {
+    private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
     private readonly CancellationTokenSource _cts = new();
+    private int _isReporting;
+    private long _reportStartedAt;
+    private int _hasSuccessfulReport;
+    private long _lastSuccessfulReportAt;
+
+    public bool IsConnected => connection.IsConnected;
+
+    public TimeSpan? TimeSinceLastSuccessfulReport =>
+        Volatile.Read(ref _hasSuccessfulReport) == 1
+            ? _timeProvider.GetElapsedTime(Volatile.Read(ref _lastSuccessfulReportAt))
+            : null;
+
+    public TimeSpan? CurrentReportElapsed
+    {
+        get
+        {
+            if (Volatile.Read(ref _isReporting) == 0) return null;
+            var startedAt = Volatile.Read(ref _reportStartedAt);
+            return startedAt == 0 ? null : _timeProvider.GetElapsedTime(startedAt);
+        }
+    }
+
+    public void ForceReconnect() => connection.ForceReconnect();
+
+    public void Stop() => _cts.Cancel();
 
     public async Task StartAsync()
     {
@@ -59,29 +86,29 @@ public class AgentChannelService(
         try
         {
             await runner.Run("bash", $"-c \"{cmd.Replace("\"", "\\\"")}\"", Directory.GetCurrentDirectory());
-            
+
             // Report command completion.
-            var doneMessage = new JsonRpcMessage 
-            { 
-                Method = "exec-done", 
-                Params = JToken.FromObject(new { id, exitCode = 0 }) 
+            var doneMessage = new JsonRpcMessage
+            {
+                Method = "exec-done",
+                Params = JToken.FromObject(new { id, exitCode = 0 })
             };
             await reply(doneMessage);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error executing command {Id}.", id);
-            var errorMessage = new JsonRpcMessage 
-            { 
-                Method = "stderr-chunk", 
-                Params = JToken.FromObject(new { id, data = $"Error: {ex.Message}\n" }) 
+            var errorMessage = new JsonRpcMessage
+            {
+                Method = "stderr-chunk",
+                Params = JToken.FromObject(new { id, data = $"Error: {ex.Message}\n" })
             };
             await reply(errorMessage);
-            
-            var doneMessage = new JsonRpcMessage 
-            { 
-                Method = "exec-done", 
-                Params = JToken.FromObject(new { id, exitCode = -1 }) 
+
+            var doneMessage = new JsonRpcMessage
+            {
+                Method = "exec-done",
+                Params = JToken.FromObject(new { id, exitCode = -1 })
             };
             await reply(doneMessage);
         }
@@ -95,11 +122,20 @@ public class AgentChannelService(
             return;
         }
 
+        if (Interlocked.CompareExchange(ref _isReporting, 1, 0) != 0)
+        {
+            logger.LogWarning("Skipping metrics submission because a previous report is still in progress.");
+            return;
+        }
+
+        Volatile.Write(ref _reportStartedAt, _timeProvider.GetTimestamp());
         try
         {
             var metrics = await GatherMetrics(items);
-            if (await connection.SendMetricsAsync(metrics))
+            if (await connection.SendMetricsAsync(metrics, _cts.Token))
             {
+                Volatile.Write(ref _lastSuccessfulReportAt, _timeProvider.GetTimestamp());
+                Volatile.Write(ref _hasSuccessfulReport, 1);
                 dockerService.AcknowledgeContainers(metrics.Containers);
                 logger.LogInformation("Metrics acknowledged by server via AiurObserver WebSocket.");
             }
@@ -107,6 +143,11 @@ public class AgentChannelService(
         catch (Exception ex)
         {
             logger.LogError(ex, "Error gathering or sending metrics.");
+        }
+        finally
+        {
+            Volatile.Write(ref _reportStartedAt, 0);
+            Volatile.Write(ref _isReporting, 0);
         }
     }
 

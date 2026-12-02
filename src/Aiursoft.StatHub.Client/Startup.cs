@@ -1,4 +1,4 @@
-﻿using Aiursoft.AiurObserver.Command;
+using Aiursoft.AiurObserver.Command;
 using Aiursoft.Canon;
 using Aiursoft.CommandFramework.Abstracts;
 using Aiursoft.CSTools.Services;
@@ -15,6 +15,7 @@ public class Startup : IStartUp
         services.AddTaskCanon();
         services.AddSingleton<ClientIdService>();
         services.AddSingleton<MotdService>();
+        services.AddSingleton<ReportingWatchdog>();
         services.AddSingleton<ServerMonitor>();
         services.AddSingleton<LongCommandRunner>();
         services.AddSingleton<AgentChannelService>();

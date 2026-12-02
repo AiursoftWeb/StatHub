@@ -156,6 +156,39 @@ public class AgentChannelConnectionTests
     }
 
     [TestMethod]
+    public async Task ForceReconnectClosesCurrentSessionAndReconnects()
+    {
+        var connections = 0;
+        var reconnected = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var server = await StartServer(async (socket, request) =>
+        {
+            if (request.Method == "metrics")
+                await socket.Send(JsonConvert.SerializeObject(new JsonRpcMessage { Method = "metrics-ack", Id = request.Id }));
+        }, () =>
+        {
+            if (Interlocked.Increment(ref connections) > 1) reconnected.TrySetResult();
+        });
+        var connection = Connection(server);
+        using var stop = new CancellationTokenSource();
+        var run = connection.RunAsync("server", (_, _) => Task.CompletedTask, stop.Token);
+        try
+        {
+            await WaitConnected(connection);
+            Assert.IsTrue(await connection.SendMetricsAsync(Metrics()).WaitAsync(TimeSpan.FromSeconds(5)));
+
+            connection.ForceReconnect();
+            await reconnected.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            await WaitConnected(connection);
+            Assert.IsTrue(await connection.SendMetricsAsync(Metrics()).WaitAsync(TimeSpan.FromSeconds(5)));
+        }
+        finally
+        {
+            await stop.CancelAsync();
+            await run.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+    }
+
+    [TestMethod]
     public async Task CancellationReleasesPendingReportAndStopsReconnectLoop()
     {
         var received = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
