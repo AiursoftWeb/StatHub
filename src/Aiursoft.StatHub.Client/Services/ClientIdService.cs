@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 
 namespace Aiursoft.StatHub.Client.Services;
 
@@ -11,6 +11,9 @@ public class ClientIdService(ILogger<ClientIdService> logger)
     public static readonly string ConfigFileName = "config.conf";
 
     public static readonly string ConfileFileLocation = Path.Combine(AppDirectoryLocation, ConfigFileName);
+
+    private readonly SemaphoreSlim _gate = new(1, 1);
+    private string? _cachedClientId;
 
     public Task<string> GetConfigFileContent()
     {
@@ -46,18 +49,40 @@ public class ClientIdService(ILogger<ClientIdService> logger)
 
     public async Task<string> GetClientId()
     {
-        logger.LogTrace("Getting id...");
-        var id = await GetConfigFileContent();
-
-        if (string.IsNullOrWhiteSpace(id))
+        var cached = Volatile.Read(ref _cachedClientId);
+        if (!string.IsNullOrWhiteSpace(cached))
         {
-            var newId = Guid.NewGuid().ToString("N");
-            logger.LogTrace("The id from config file was empty. Setting it to default, which is {NewId}", newId);
-            await SetConfigFileContent(newId);
-
-            id = await GetConfigFileContent();
+            return cached;
         }
 
-        return id;
+        await _gate.WaitAsync();
+        try
+        {
+            cached = Volatile.Read(ref _cachedClientId);
+            if (!string.IsNullOrWhiteSpace(cached))
+            {
+                return cached;
+            }
+
+            logger.LogTrace("Getting id...");
+            var id = await GetConfigFileContent();
+
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                var newId = Guid.NewGuid().ToString("N");
+                logger.LogTrace("The id from config file was empty. Setting it to default, which is {NewId}", newId);
+                await SetConfigFileContent(newId);
+
+                id = await GetConfigFileContent();
+            }
+
+            id = id.Trim();
+            Volatile.Write(ref _cachedClientId, id);
+            return id;
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 }
