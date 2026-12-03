@@ -243,6 +243,7 @@ public sealed class MonitoringService(StatHubDbContext db, MonitoringCoordinator
                         Level = severity, OccurredAtUtc = new DateTimeOffset(DateTime.SpecifyKind(Since(state, matchedRule!.State)!.Value, DateTimeKind.Utc)),
                         Content = Describe(policy, state, severity, now, settings),
                         InvestigateUrl = serverUrl,
+                        ReferenceUrl = "https://worknote.aiursoft.com/AlertRunbooks/StatHubServerHealth.html",
                         Context = new JObject { ["source"] = Source, ["clientId"] = state.ClientId,
                             ["hostname"] = state.Hostname, ["state"] = state.CurrentState }
                     });
