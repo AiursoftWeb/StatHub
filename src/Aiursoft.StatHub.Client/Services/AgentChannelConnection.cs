@@ -16,6 +16,14 @@ public sealed class AgentChannelConnection(IOptions<ServerConfig> options, ILogg
     private Session? _session;
     public bool IsConnected => Volatile.Read(ref _session)?.Socket.Connected == true;
 
+    public void ForceReconnect()
+    {
+        var session = Volatile.Read(ref _session);
+        if (session == null) return;
+        logger.LogWarning("Forcing WebSocket reconnect via watchdog.");
+        session.Stop();
+    }
+
     public async Task RunAsync(string clientId, Func<JsonRpcMessage, Func<JsonRpcMessage, Task>, Task> onCommand,
         CancellationToken token)
     {
@@ -84,15 +92,15 @@ public sealed class AgentChannelConnection(IOptions<ServerConfig> options, ILogg
         }
     }
 
-    public async Task<bool> SendMetricsAsync(MetricsAddressModel metrics)
+    public async Task<bool> SendMetricsAsync(MetricsAddressModel metrics, CancellationToken cancellationToken = default)
     {
         var session = Volatile.Read(ref _session);
-        if (session == null || !await session.ReportGate.WaitAsync(0)) return false;
+        if (session == null || !await session.ReportGate.WaitAsync(0, cancellationToken)) return false;
         var pending = new PendingReport(Guid.NewGuid().ToString("N"));
         Volatile.Write(ref session.Pending, pending);
         try
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(session.Token);
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(session.Token, cancellationToken);
             timeout.CancelAfter(TimeSpan.FromSeconds(30));
             var request = new JsonRpcMessage { Id = pending.Id, Method = "metrics", Params = JToken.FromObject(metrics) };
             await SendAsync(session, request, timeout.Token);
