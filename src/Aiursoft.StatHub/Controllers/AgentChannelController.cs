@@ -1,3 +1,4 @@
+using System.Net.WebSockets;
 using Aiursoft.StatHub.Services.MetricsExport;
 using Aiursoft.AiurObserver;
 using Aiursoft.Canon.BackgroundJobs;
@@ -88,7 +89,7 @@ public class AgentChannelController(
         }
     }
 
-    private async Task HandleRpcMessage(Agent agent, JsonRpcMessage rpcMessage, Func<string, Task> reply)
+    internal async Task HandleRpcMessage(Agent agent, JsonRpcMessage rpcMessage, Func<string, Task> reply)
     {
         try
         {
@@ -114,6 +115,16 @@ public class AgentChannelController(
                     HandleExecDone(agent, p);
                     break;
             }
+        }
+        catch (OperationCanceledException ex) when (HttpContext?.RequestAborted.IsCancellationRequested == true)
+        {
+            logger.LogInformation("Agent {ClientId} RPC {Method} canceled because connection closed: {Message}",
+                agent.ClientId, rpcMessage.Method, ex.Message);
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or IOException or WebSocketException)
+        {
+            logger.LogWarning(ex, "Agent {ClientId} RPC {Method} failed due to connection interruption or send timeout.",
+                agent.ClientId, rpcMessage.Method);
         }
         catch (Exception ex)
         {
