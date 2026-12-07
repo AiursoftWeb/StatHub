@@ -176,123 +176,66 @@ public class MetricsTests : TestBase
         Assert.IsTrue(detailsHtml.Contains("test-container"));
         Assert.IsTrue(detailsHtml.Contains("test-image"));
         Assert.IsTrue(detailsHtml.Contains("data-sort=\"10485760\"")); // 10MB in bytes
+        Assert.IsFalse(detailsHtml.Contains("SendCommand"));
+        Assert.IsFalse(detailsHtml.Contains("Execute Command"));
     }
 
     [TestMethod]
-    public async Task TestCommandExecution()
+    public async Task RemoteCommandExecutionEndpointsRemovedAndLegacyFramesIgnored()
     {
         var clientId = Guid.NewGuid().ToString();
-        var commandText = "echo 'hello world'";
+        using var ws = new ClientWebSocket();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        await ws.ConnectAsync(new Uri($"ws://localhost:{Port}/api/agent/channel?clientId={clientId}"), timeout.Token);
 
-        using (var ws = new ClientWebSocket())
+        await LoginAsAdmin();
+        var token = await GetAntiCsrfToken($"/Dashboard/Details/{clientId}");
+        var sendResponse = await Http.PostAsync($"/Dashboard/SendCommand/{clientId}", new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            await ws.ConnectAsync(new Uri($"ws://localhost:{Port}/api/agent/channel?clientId={clientId}"), CancellationToken.None);
-            
-            // Now as admin, send a command via HTTP
-            await LoginAsAdmin();
-            var token = await GetAntiCsrfToken($"/Dashboard/Details/{clientId}");
-            var sendResponse = await Http.PostAsync($"/Dashboard/SendCommand/{clientId}", new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                { "commandText", commandText },
-                { "__RequestVerificationToken", token }
-            }));
-            Assert.AreEqual(HttpStatusCode.Found, sendResponse.StatusCode);
+            { "commandText", "echo 'should-not-exist'" },
+            { "__RequestVerificationToken", token }
+        }));
+        Assert.AreEqual(HttpStatusCode.NotFound, sendResponse.StatusCode);
 
-            // Agent side: Receive the command
-            var buffer = new byte[1024 * 4];
-            var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
-            var messageJson = Encoding.UTF8.GetString(buffer, 0, result.Count);
-            var rpcRequest = JsonConvert.DeserializeObject<JsonRpcMessage>(messageJson);
-            
-            Assert.IsNotNull(rpcRequest);
-            Assert.AreEqual("exec", rpcRequest.Method);
-            var cmdId = rpcRequest.Id;
-            var cmdParams = rpcRequest.Params?.ToObject<Dictionary<string, string>>();
-            Assert.AreEqual(commandText, cmdParams?["cmd"]);
+        var cancelResponse = await Http.PostAsync($"/Dashboard/CancelCommand/{clientId}/{Guid.NewGuid()}", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            { "__RequestVerificationToken", token }
+        }));
+        Assert.AreEqual(HttpStatusCode.NotFound, cancelResponse.StatusCode);
 
-            // Agent side: Send back stdout chunk and done
-            var stdoutMessage = new
-            {
-                jsonrpc = "2.0",
-                method = "stdout-chunk",
-                @params = new { id = cmdId, data = "hello world\n" }
-            };
-            await ws.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(stdoutMessage))), WebSocketMessageType.Text, true, CancellationToken.None);
-
-            var doneMessage = new
-            {
-                jsonrpc = "2.0",
-                method = "exec-done",
-                @params = new { id = cmdId, exitCode = 0 }
-            };
-            await ws.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(doneMessage))), WebSocketMessageType.Text, true, CancellationToken.None);
-
-            // Give the server some time to process
-            await Task.Delay(500);
-            await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", CancellationToken.None);
+        // Legacy agent output frames are ignored without breaking subsequent metrics reporting.
+        foreach (var legacy in new object[]
+        {
+            new { jsonrpc = "2.0", method = "stdout-chunk", @params = new { id = Guid.NewGuid().ToString(), data = "ignored\n" } },
+            new { jsonrpc = "2.0", method = "stderr-chunk", @params = new { id = Guid.NewGuid().ToString(), data = "ignored\n" } },
+            new { jsonrpc = "2.0", method = "exec-done", @params = new { id = Guid.NewGuid().ToString(), exitCode = 0 } }
+        })
+        {
+            await ws.SendAsync(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(legacy)), WebSocketMessageType.Text, true, timeout.Token);
         }
 
-        // Now check if the result is in the database/history
-        var database = GetService<InMemoryDatabase>();
-        var agent = database.GetClient(clientId);
-        Assert.IsNotNull(agent);
-        var exec = Enumerable.FirstOrDefault(agent.CommandHistory.Values);
-        Assert.IsNotNull(exec);
-        Assert.AreEqual(0, exec.ExitCode);
-        Assert.AreEqual("hello world\n", exec.Stdout);
-    }
-
-    [TestMethod]
-    public async Task TestHighFrequencyCommandOutput()
-    {
-        var clientId = Guid.NewGuid().ToString();
-        var commandText = "high-freq-log";
-
-        using (var ws = new System.Net.WebSockets.ClientWebSocket())
+        var metricsPayload = JsonConvert.SerializeObject(new
         {
-            await ws.ConnectAsync(new Uri($"ws://localhost:{Port}/api/agent/channel?clientId={clientId}"), CancellationToken.None);
-            
-            await LoginAsAdmin();
-            var token = await GetAntiCsrfToken($"/Dashboard/Details/{clientId}");
-            await Http.PostAsync($"/Dashboard/SendCommand/{clientId}", new FormUrlEncodedContent(new Dictionary<string, string>
+            jsonrpc = "2.0",
+            method = "metrics",
+            id = "after-legacy-frames",
+            @params = new
             {
-                { "commandText", commandText },
-                { "__RequestVerificationToken", token }
-            }));
-
-            // Agent side: Receive exec
-            var buffer = new byte[1024 * 4];
-            var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
-            var rpcRequest = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonRpcMessage>(Encoding.UTF8.GetString(buffer, 0, result.Count));
-            var cmdId = rpcRequest!.Id;
-
-            // 模拟高频大量输出 (并发发送 50 个 chunk)
-            var tasks = Enumerable.Range(0, 50).Select(i => 
-            {
-                var chunk = new
-                {
-                    jsonrpc = "2.0",
-                    method = "stdout-chunk",
-                    @params = new { id = cmdId, data = $"line-{i}\n" }
-                };
-                var json = Newtonsoft.Json.JsonConvert.SerializeObject(chunk);
-                return ws.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(json)), System.Net.WebSockets.WebSocketMessageType.Text, true, CancellationToken.None);
-            });
-            await Task.WhenAll(tasks);
-
-            await Task.Delay(1000); // 等待服务器处理
-            await ws.CloseAsync(System.Net.WebSockets.WebSocketCloseStatus.NormalClosure, "Done", CancellationToken.None);
-        }
-
-        var database = GetService<Aiursoft.StatHub.Data.InMemoryDatabase>();
-        var agent = database.GetClient(clientId);
-        var exec = Enumerable.FirstOrDefault(agent!.CommandHistory.Values);
-        
-        // 验证 50 行是否全部到达（顺序不重要，因为是异步并发发送，但完整性重要）
-        for (int i = 0; i < 50; i++)
-        {
-            Assert.IsTrue(exec!.Stdout.Contains($"line-{i}\n"), $"Missing line-{i}");
-        }
+                clientId,
+                hostname = "metrics-still-works",
+                cpuCores = 2,
+                stats = new[] { new DstatResult("0 0 100 0 0 100M 700M 0 0 0 0 0 0 0.0 0.0 0.0") }
+            }
+        });
+        await ws.SendAsync(Encoding.UTF8.GetBytes(metricsPayload), WebSocketMessageType.Text, true, timeout.Token);
+        var buffer = new byte[4096];
+        var result = await ws.ReceiveAsync(buffer, timeout.Token);
+        var ack = JsonConvert.DeserializeObject<JsonRpcMessage>(Encoding.UTF8.GetString(buffer, 0, result.Count));
+        Assert.IsNotNull(ack);
+        Assert.AreEqual("metrics-ack", ack.Method);
+        Assert.AreEqual("after-legacy-frames", ack.Id);
+        Assert.AreEqual("metrics-still-works", GetService<InMemoryDatabase>().GetClient(clientId)!.Hostname);
+        await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "Done", timeout.Token);
     }
 
     [TestMethod]

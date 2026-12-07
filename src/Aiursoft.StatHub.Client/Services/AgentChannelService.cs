@@ -1,10 +1,8 @@
 using Aiursoft.AiurObserver;
-using Aiursoft.AiurObserver.Command;
 using Aiursoft.StatHub.Client.Services.Stat;
 using Aiursoft.StatHub.SDK.AddressModels;
 using Aiursoft.StatHub.SDK.Models;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.StatHub.Client.Services;
 
@@ -57,61 +55,7 @@ public class AgentChannelService(
     public async Task StartAsync()
     {
         var clientId = await clientIdService.GetClientId();
-        _ = Task.Run(() => connection.RunAsync(clientId, HandleCommandAsync, _cts.Token), _cts.Token);
-    }
-
-    private Task HandleCommandAsync(JsonRpcMessage message, Func<JsonRpcMessage, Task> reply)
-    {
-        var command = message.Params?["cmd"]?.ToString();
-        return message.Id != null && !string.IsNullOrWhiteSpace(command)
-            ? ExecuteCommandReactive(message.Id, command, reply)
-            : Task.CompletedTask;
-    }
-
-    private async Task ExecuteCommandReactive(string id, string cmd, Func<JsonRpcMessage, Task> reply)
-    {
-        logger.LogInformation("Executing command {Id} reactively: {Cmd}", id, cmd);
-        var runner = new LongCommandRunner(Microsoft.Extensions.Logging.Abstractions.NullLogger<LongCommandRunner>.Instance);
-
-        // Stream stdout through the original connection.
-        using var outSub = runner.Output
-            .Map(line => new JsonRpcMessage { Method = "stdout-chunk", Params = JToken.FromObject(new { id, data = line + "\n" }) })
-            .Subscribe(reply);
-
-        // Stream stderr through the original connection.
-        using var errSub = runner.Error
-            .Map(line => new JsonRpcMessage { Method = "stderr-chunk", Params = JToken.FromObject(new { id, data = line + "\n" }) })
-            .Subscribe(reply);
-
-        try
-        {
-            await runner.Run("bash", $"-c \"{cmd.Replace("\"", "\\\"")}\"", Directory.GetCurrentDirectory());
-
-            // Report command completion.
-            var doneMessage = new JsonRpcMessage
-            {
-                Method = "exec-done",
-                Params = JToken.FromObject(new { id, exitCode = 0 })
-            };
-            await reply(doneMessage);
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Error executing command {Id}.", id);
-            var errorMessage = new JsonRpcMessage
-            {
-                Method = "stderr-chunk",
-                Params = JToken.FromObject(new { id, data = $"Error: {ex.Message}\n" })
-            };
-            await reply(errorMessage);
-
-            var doneMessage = new JsonRpcMessage
-            {
-                Method = "exec-done",
-                Params = JToken.FromObject(new { id, exitCode = -1 })
-            };
-            await reply(doneMessage);
-        }
+        _ = Task.Run(() => connection.RunAsync(clientId, _cts.Token), _cts.Token);
     }
 
     public async Task Consume(DstatResult[] items)
