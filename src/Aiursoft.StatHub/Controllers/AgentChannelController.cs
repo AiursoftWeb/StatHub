@@ -13,7 +13,6 @@ using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.StatHub.Controllers;
 
@@ -62,17 +61,6 @@ public class AgentChannelController(
             }
         }
 
-        // Commands and acknowledgements share one serialized writer.
-        using var downSubscription = agent.PendingCommands
-            .Map(command => new JsonRpcMessage
-            {
-                Method = "exec",
-                Id = command.Id.ToString(),
-                Params = JToken.FromObject(new { cmd = command.Text })
-            })
-            .Map(JsonConvert.SerializeObject)
-            .Subscribe(Reply);
-
         // 上行流：WebSocket 输入 -> 反序列化 -> Handler
         using var upSubscription = pusher
             .Map(m => JsonConvert.DeserializeObject<JsonRpcMessage>(m))
@@ -93,27 +81,15 @@ public class AgentChannelController(
     {
         try
         {
-            var p = rpcMessage.Params;
-            switch (rpcMessage.Method)
+            if (rpcMessage.Method == "metrics")
             {
-                case "metrics":
-                    var metrics = p?.ToObject<MetricsAddressModel>();
-                    await HandleMetricsPipe(agent, metrics);
-                    if (metrics?.Stats != null && !string.IsNullOrWhiteSpace(rpcMessage.Id))
-                        await reply(JsonConvert.SerializeObject(new JsonRpcMessage
-                        {
-                            Id = rpcMessage.Id, Method = "metrics-ack"
-                        }));
-                    break;
-                case "stdout-chunk":
-                    await HandleOutputChunk(agent, p, true);
-                    break;
-                case "stderr-chunk":
-                    await HandleOutputChunk(agent, p, false);
-                    break;
-                case "exec-done":
-                    HandleExecDone(agent, p);
-                    break;
+                var metrics = rpcMessage.Params?.ToObject<MetricsAddressModel>();
+                await HandleMetricsPipe(agent, metrics);
+                if (metrics?.Stats != null && !string.IsNullOrWhiteSpace(rpcMessage.Id))
+                    await reply(JsonConvert.SerializeObject(new JsonRpcMessage
+                    {
+                        Id = rpcMessage.Id, Method = "metrics-ack"
+                    }));
             }
         }
         catch (OperationCanceledException ex) when (HttpContext?.RequestAborted.IsCancellationRequested == true)
@@ -196,32 +172,6 @@ public class AgentChannelController(
                     agent.CountryCode = location.Value.CountryCode;
                 }
             });
-        }
-    }
-
-    private async Task HandleOutputChunk(Agent agent, JToken? p, bool isStdout)
-    {
-        var idString = p?["id"]?.ToString();
-        var data = p?["data"]?.ToString();
-        if (Guid.TryParse(idString, out var id) && agent.CommandHistory.TryGetValue(id, out var exec))
-        {
-            // 不再手动操作 StringBuilder，而是推入对应的响应式管道
-            if (isStdout)
-                await exec.StdoutStream.BroadcastAsync(data ?? string.Empty);
-            else
-                await exec.StderrStream.BroadcastAsync(data ?? string.Empty);
-        }
-    }
-
-    private void HandleExecDone(Agent agent, JToken? p)
-    {
-        var idString = p?["id"]?.ToString();
-        var exitCode = p?["exitCode"]?.ToObject<int>();
-        if (Guid.TryParse(idString, out var id) && agent.CommandHistory.TryGetValue(id, out var exec))
-        {
-            exec.ExitCode = exitCode;
-            exec.FinishedAt = DateTime.UtcNow;
-            exec.IsRunning = false;
         }
     }
 }

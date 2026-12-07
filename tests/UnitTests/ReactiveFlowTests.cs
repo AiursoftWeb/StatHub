@@ -6,25 +6,6 @@ namespace Aiursoft.StatHub.Tests.UnitTests;
 public class ReactiveFlowTests
 {
     [TestMethod]
-    public async Task TestCommandExecutionReactiveState()
-    {
-        // 验证 CommandExecution 是否能正确通过管道更新自己的字符串状态
-        var exec = new CommandExecution();
-        
-        Assert.AreEqual(string.Empty, exec.Stdout);
-
-        // 模拟管道输入
-        await exec.StdoutStream.BroadcastAsync("Hello ");
-        await exec.StdoutStream.BroadcastAsync("World!");
-
-        // 验证状态是否同步更新
-        Assert.AreEqual("Hello World!", exec.Stdout);
-        
-        await exec.StderrStream.BroadcastAsync("Error occurred");
-        Assert.AreEqual("Error occurred", exec.Stderr);
-    }
-
-    [TestMethod]
     public async Task TestAgentReactiveSkeleton()
     {
         // 验证 Agent 构造函数中建立的骨架是否有效

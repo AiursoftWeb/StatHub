@@ -24,8 +24,7 @@ public sealed class AgentChannelConnection(IOptions<ServerConfig> options, ILogg
         session.Stop();
     }
 
-    public async Task RunAsync(string clientId, Func<JsonRpcMessage, Func<JsonRpcMessage, Task>, Task> onCommand,
-        CancellationToken token)
+    public async Task RunAsync(string clientId, CancellationToken token)
     {
         var endpoint = options.Value.Instance.Replace("http://", "ws://").Replace("https://", "wss://")
             .TrimEnd('/') + $"/api/agent/channel?clientId={Uri.EscapeDataString(clientId)}";
@@ -61,11 +60,6 @@ public sealed class AgentChannelConnection(IOptions<ServerConfig> options, ILogg
                                     pending.Completion.TrySetResult();
                                     retryDelay = TimeSpan.FromSeconds(1);
                                 }
-                            }
-                            else if (message.Method == "exec")
-                            {
-                                // Long-running commands must not block receipt of metrics acknowledgements.
-                                _ = HandleCommandAsync(message, reply => SendAsync(session, reply, session.Token), onCommand);
                             }
                             return Task.CompletedTask;
                         });
@@ -118,13 +112,6 @@ public sealed class AgentChannelConnection(IOptions<ServerConfig> options, ILogg
             session.ClearPendingReport(pending);
             session.ReportGate.Release();
         }
-    }
-
-    private async Task HandleCommandAsync(JsonRpcMessage request, Func<JsonRpcMessage, Task> reply,
-        Func<JsonRpcMessage, Func<JsonRpcMessage, Task>, Task> onCommand)
-    {
-        try { await onCommand(request, reply); }
-        catch (Exception ex) { logger.LogWarning(ex, "Command {Id} could not complete on its original connection.", request.Id); }
     }
 
     private static async Task SendAsync(Session session, JsonRpcMessage message, CancellationToken token)

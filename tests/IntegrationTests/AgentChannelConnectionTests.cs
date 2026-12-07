@@ -8,6 +8,7 @@ using Aiursoft.StatHub.SDK.Models;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.StatHub.Tests.IntegrationTests;
 
@@ -27,7 +28,7 @@ public class AgentChannelConnectionTests
         });
         var connection = Connection(server);
         using var stop = new CancellationTokenSource();
-        var run = connection.RunAsync("server", (_, _) => Task.CompletedTask, stop.Token);
+        var run = connection.RunAsync("server", stop.Token);
         try
         {
             await WaitConnected(connection);
@@ -41,40 +42,38 @@ public class AgentChannelConnectionTests
     }
 
     [TestMethod]
-    public async Task LongCommandDoesNotBlockAcknowledgementsOrReplies()
+    public async Task UnexpectedExecMessagesAreIgnoredWithoutBlockingAcknowledgements()
     {
-        var commandStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var releaseCommand = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var replied = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var unexpectedReply = false;
         await using var server = await StartServer(async (socket, request) =>
         {
             if (request.Method == "metrics")
             {
-                await socket.Send(JsonConvert.SerializeObject(new JsonRpcMessage { Method = "exec", Id = "command" }));
-                await commandStarted.Task;
+                await socket.Send(JsonConvert.SerializeObject(new JsonRpcMessage
+                {
+                    Method = "exec",
+                    Id = "command",
+                    Params = JToken.FromObject(new { cmd = "echo should-never-run" })
+                }));
                 await socket.Send(JsonConvert.SerializeObject(new JsonRpcMessage { Method = "metrics-ack", Id = "unrelated" }));
                 await socket.Send(JsonConvert.SerializeObject(new JsonRpcMessage { Method = "metrics-ack", Id = request.Id }));
             }
-            else if (request.Method == "exec-done") replied.TrySetResult();
+            else
+            {
+                unexpectedReply = true;
+            }
         });
         var connection = Connection(server);
         using var stop = new CancellationTokenSource();
-        var run = connection.RunAsync("server", async (command, reply) =>
-        {
-            commandStarted.TrySetResult();
-            await releaseCommand.Task;
-            await reply(new JsonRpcMessage { Method = "exec-done", Id = command.Id });
-        }, stop.Token);
+        var run = connection.RunAsync("server", stop.Token);
         try
         {
             await WaitConnected(connection);
             Assert.IsTrue(await connection.SendMetricsAsync(Metrics()).WaitAsync(TimeSpan.FromSeconds(5)));
-            releaseCommand.TrySetResult();
-            await replied.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.IsFalse(unexpectedReply);
         }
         finally
         {
-            releaseCommand.TrySetResult();
             await stop.CancelAsync();
             await run.WaitAsync(TimeSpan.FromSeconds(5));
         }
@@ -105,7 +104,7 @@ public class AgentChannelConnectionTests
         });
         var connection = Connection(server);
         using var stop = new CancellationTokenSource();
-        var run = connection.RunAsync("server", (_, _) => Task.CompletedTask, stop.Token);
+        var run = connection.RunAsync("server", stop.Token);
         try
         {
             await WaitConnected(connection);
@@ -140,7 +139,7 @@ public class AgentChannelConnectionTests
         });
         var connection = Connection(server);
         using var stop = new CancellationTokenSource();
-        var run = connection.RunAsync("server", (_, _) => Task.CompletedTask, stop.Token);
+        var run = connection.RunAsync("server", stop.Token);
         try
         {
             await WaitConnected(connection);
@@ -170,7 +169,7 @@ public class AgentChannelConnectionTests
         });
         var connection = Connection(server);
         using var stop = new CancellationTokenSource();
-        var run = connection.RunAsync("server", (_, _) => Task.CompletedTask, stop.Token);
+        var run = connection.RunAsync("server", stop.Token);
         try
         {
             await WaitConnected(connection);
@@ -195,7 +194,7 @@ public class AgentChannelConnectionTests
         await using var server = await StartServer((_, _) => { received.TrySetResult(); return Task.CompletedTask; });
         var connection = Connection(server);
         using var stop = new CancellationTokenSource();
-        var run = connection.RunAsync("server", (_, _) => Task.CompletedTask, stop.Token);
+        var run = connection.RunAsync("server", stop.Token);
         await WaitConnected(connection);
         var report = connection.SendMetricsAsync(Metrics());
         await received.Task.WaitAsync(TimeSpan.FromSeconds(5));
