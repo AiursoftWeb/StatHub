@@ -11,6 +11,7 @@ public class ServerMonitor(
     AgentChannelService agentChannelService,
     LongCommandRunner commandService,
     ReportingWatchdog watchdog,
+    NvidiaGpuReader gpuReader,
     ILogger<ServerMonitor> logger)
 {
     private static readonly TimeSpan WatchdogCheckInterval = TimeSpan.FromSeconds(10);
@@ -56,7 +57,7 @@ public class ServerMonitor(
                     .Map(t => t.Replace("|", " "))
                     .Filter(t => t.Split(" ", StringSplitOptions.RemoveEmptyEntries).Length >= 16)
                     .Pipe(t => { logger.LogTrace("Received dstat metrics: {Trace}.", t); })
-                    .Map(t => PressureReader.Capture(new DstatResult(t)))
+                    .Map(t => gpuReader.Capture(PressureReader.Capture(new DstatResult(t))))
                     .Pipe(_ => { watchdog.RecordDstatSample(); })
                     .Aggregate(10) // Aggregate 10 results into one array.
                     .Throttle(TimeSpan.FromSeconds(9)) // Max speed is every 9 seconds one request.

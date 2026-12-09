@@ -8,6 +8,7 @@
     var agent = Model.Agent;
     var health = agent.GetHealthReport();
     var mem = agent.GetMemUsed();
+    var gpu = agent.GetGpu();
 }
 
 <div class="container-fluid p-0">
@@ -107,6 +108,21 @@
                             <span data-lucide="cpu" class="lucide-sm me-1"></span>
                             @Localizer["Cores"]: <strong>@agent.CpuCores</strong>
                         </li>
+                        @if (gpu != null)
+                        {
+                            <li class="mb-1">
+                                <span data-lucide="layers" class="lucide-sm me-1"></span>
+                                @Localizer["GPU"]: <strong>@(gpu.Name ?? "NVIDIA GPU")</strong>
+                                @if (gpu.Count > 1)
+                                {
+                                    <span class="badge badge-subtle-secondary ms-1">@($"{gpu.Count}x")</span>
+                                }
+                                @if (gpu.IsUnifiedMemory)
+                                {
+                                    <span class="badge badge-subtle-info ms-1">@Localizer["Unified Memory"]</span>
+                                }
+                            </li>
+                        }
                     </ul>
 
                     <h6 class="h6 card-title" style="font-size: 0.8rem;">
@@ -122,6 +138,37 @@
                              style="width: @(mem.CacheRate)%"></div>
                     </div>
                     <div class="mb-3"></div>
+                    @if (gpu != null)
+                    {
+                        var gpuUtilText = gpu.Utilization.ToString("F0", CultureInfo.CurrentCulture);
+                        var gpuUtilWidth = Math.Clamp(gpu.Utilization, 0, 100).ToString(CultureInfo.InvariantCulture);
+                        <h6 class="h6 card-title" style="font-size: 0.8rem;">
+                            @Localizer["GPU"] (@gpuUtilText%)
+                        </h6>
+                        <div class="progress progress-sm mb-3" data-bs-toggle="tooltip" data-placement="bottom"
+                             title="@(gpu.Count > 1 ? $"{gpu.Name ?? "NVIDIA GPU"} (busiest of {gpu.Count} GPUs): {gpuUtilText}%" : $"{gpu.Name ?? "NVIDIA GPU"}: {gpuUtilText}%")">
+                            <div class="progress-bar bg-primary" role="progressbar"
+                                 style="width: @(gpuUtilWidth)%"
+                                 aria-valuenow="@gpuUtilWidth"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"></div>
+                        </div>
+                        @if (gpu.MemoryUsed is { } gpuMemUsed && gpu.MemoryTotal is { } gpuMemTotal && gpu.MemoryUsedRate is { } gpuMemRate)
+                        {
+                            var gpuMemWidth = Math.Clamp(gpuMemRate, 0, 100).ToString(CultureInfo.InvariantCulture);
+                            <h6 class="h6 card-title" style="font-size: 0.8rem;">
+                                @Localizer["VRAM"] (@gpuMemUsed.HumanReadableSize() / @gpuMemTotal.HumanReadableSize())
+                            </h6>
+                            <div class="progress progress-sm mb-3" data-bs-toggle="tooltip" data-placement="bottom"
+                                 title="@(gpu.IsUnifiedMemory ? $"Unified memory: {gpuMemUsed.HumanReadableSize()} / {gpuMemTotal.HumanReadableSize()} ({gpuMemRate.ToString("F0", CultureInfo.CurrentCulture)}%)" : $"{gpuMemUsed.HumanReadableSize()} / {gpuMemTotal.HumanReadableSize()} ({gpuMemRate.ToString("F0", CultureInfo.CurrentCulture)}%)")">
+                                <div class="progress-bar bg-info" role="progressbar"
+                                     style="width: @(gpuMemWidth)%"
+                                     aria-valuenow="@gpuMemWidth"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"></div>
+                            </div>
+                        }
+                    }
                     <h6 class="h6 card-title" style="font-size: 0.8rem;">
                         @Localizer["Disk Usage"]
                     </h6>
@@ -331,6 +378,52 @@
                     </div>
                 </div>
             </div>
+            @if (gpu != null)
+            {
+                <div class="row">
+                    <div class="col-12 col-lg-6 d-flex">
+                        <div class="card flex-fill w-100">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">@Localizer["GPU Usage"]</h5>
+                                <div class="small text-muted mt-1">
+                                    @(gpu.Name ?? "NVIDIA GPU")
+                                    @if (gpu.Count > 1)
+                                    {
+                                        <span> · @Localizer["Busiest of {0} GPUs", gpu.Count]</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="gpuChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <div class="card flex-fill w-100">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">@Localizer["VRAM Usage"]</h5>
+                                <div class="small text-muted mt-1">
+                                    @if (gpu.IsUnifiedMemory)
+                                    {
+                                        @Localizer["Unified memory (shared with host)"]
+                                    }
+                                    else if (gpu.MemoryTotal is { } totalBytes)
+                                    {
+                                        @totalBytes.HumanReadableSize()
+                                    }
+                                    else
+                                    {
+                                        @Localizer["Unavailable"]
+                                    }
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="gpuMemChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
 
         </div>
     </div>
@@ -455,6 +548,13 @@
             startLoadChart(clientId);
             startNetworkChart(clientId);
             startDiskChart(clientId);
+            @if (gpu != null)
+            {
+                <text>
+            startGpuChart(clientId);
+            startGpuMemChart(clientId, @(gpu.MemoryTotal ?? 0));
+                </text>
+            }
 
             if ($("#containersTable").length > 0) {
                 $('#containersTable').DataTable({

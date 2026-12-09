@@ -60,6 +60,42 @@ public sealed class MetricsExportControllerTests : TestBase
             Assert.AreEqual(2UL, Convert.ToUInt64(await command.ExecuteScalarAsync()));
             command.CommandText = $"SELECT CpuUsr FROM `{database}`.ServerMetricsLatest WHERE SampleId = '{older.SampleId}'";
             Assert.AreEqual(12, Convert.ToInt32(await command.ExecuteScalarAsync()));
+
+            // Verify GPU columns evolve on an existing legacy table and preserve both non-null GPU and NULL non-GPU rows.
+            command.CommandText = $"ALTER TABLE `{database}`.ServerMetrics DROP COLUMN GpuUtilization, DROP COLUMN GpuMemoryUsed, DROP COLUMN GpuMemoryTotal, DROP COLUMN GpuCount";
+            await command.ExecuteNonQueryAsync();
+
+            var gpuSample = MetricsSample.Capture("gpu-server", "gpu-host", new DstatResult
+            {
+                CpuUsr = 3,
+                Gpu = new GpuInfo(88.5, 96_800L * 1024 * 1024, 121_800L * 1024 * 1024, "NVIDIA GB10", Count: 1, IsUnifiedMemory: true)
+            }, DateTime.UtcNow);
+            var cpuSample = MetricsSample.Capture("cpu-server", "cpu-host", new DstatResult { CpuUsr = 4 }, DateTime.UtcNow);
+
+            await new MetricsClickhouseWriter(Options.Create(options)).WriteAsync([gpuSample, cpuSample]);
+            await new MetricsClickhouseWriter(Options.Create(options)).WriteAsync([gpuSample]);
+            command.CommandText = $"OPTIMIZE TABLE `{database}`.ServerMetrics FINAL";
+            await command.ExecuteNonQueryAsync();
+
+            command.CommandText = $"SELECT GpuUtilization, GpuMemoryUsed, GpuMemoryTotal, GpuCount FROM `{database}`.ServerMetricsLatest WHERE SampleId = '{gpuSample.SampleId}'";
+            await using (var reader = await command.ExecuteReaderAsync())
+            {
+                Assert.IsTrue(await reader.ReadAsync());
+                Assert.AreEqual(88.5, reader.GetDouble(0));
+                Assert.AreEqual(96_800L * 1024 * 1024, reader.GetInt64(1));
+                Assert.AreEqual(121_800L * 1024 * 1024, reader.GetInt64(2));
+                Assert.AreEqual(1, reader.GetInt32(3));
+            }
+
+            command.CommandText = $"SELECT GpuUtilization, GpuMemoryUsed, GpuMemoryTotal, GpuCount FROM `{database}`.ServerMetricsLatest WHERE SampleId = '{cpuSample.SampleId}'";
+            await using (var reader = await command.ExecuteReaderAsync())
+            {
+                Assert.IsTrue(await reader.ReadAsync());
+                Assert.IsTrue(reader.IsDBNull(0));
+                Assert.IsTrue(reader.IsDBNull(1));
+                Assert.IsTrue(reader.IsDBNull(2));
+                Assert.IsTrue(reader.IsDBNull(3));
+            }
         }
         finally
         {

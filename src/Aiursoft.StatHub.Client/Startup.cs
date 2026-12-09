@@ -16,6 +16,7 @@ public class Startup : IStartUp
         services.AddSingleton<ClientIdService>();
         services.AddSingleton<MotdService>();
         services.AddSingleton<ReportingWatchdog>();
+        services.AddSingleton<NvidiaGpuReader>();
         services.AddSingleton<ServerMonitor>();
         services.AddSingleton<LongCommandRunner>();
         services.AddSingleton<AgentChannelService>();

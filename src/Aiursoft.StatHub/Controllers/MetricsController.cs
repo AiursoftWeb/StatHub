@@ -143,4 +143,24 @@ public class MetricsController(
             client.Stats.Map(s => s.DskWrit),
             t => t.ToString());
     }
+
+    [Route("{id}/gpu.ws")]
+    [EnforceWebSocket]
+    public async Task Gpu([FromRoute]string id)
+    {
+        var client = database.GetOrAddClient(id);
+        await StreamMetricAsync(
+            client.Gpu.Filter(g => g is { IsValid: true }),
+            t => t!.Utilization.ToString("F1", CultureInfo.InvariantCulture));
+    }
+
+    [Route("{id}/gpu-mem.ws")]
+    [EnforceWebSocket]
+    public async Task GpuMem([FromRoute]string id)
+    {
+        var client = database.GetOrAddClient(id);
+        await StreamMetricAsync(
+            client.Gpu.Filter(g => g is { IsValid: true, MemoryUsed: not null, MemoryTotal: > 0 }),
+            t => $"{t!.MemoryUsed!.Value.ToString(CultureInfo.InvariantCulture)},{t.MemoryTotal!.Value.ToString(CultureInfo.InvariantCulture)}");
+    }
 }

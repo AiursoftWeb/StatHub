@@ -103,6 +103,7 @@ ORDER BY time;</code></pre>
                     <thead><tr><th>@Localizer["Panel"]</th><th>@Localizer["Metrics and units"]</th></tr></thead>
                     <tbody>
                         <tr><td>@Localizer["Memory"]</td><td>@Localizer["Used percent: MemUsed divided by MemUsed + MemFree + MemBuf + MemCach, times 100. Return null when the total is zero. Plot the four fields separately for memory composition."]</td></tr>
+                        <tr><td>@Localizer["GPU"]</td><td>@Localizer["Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present."]</td></tr>
                         <tr><td>@Localizer["Network"]</td><td>@Localizer["Average NetRecv and NetSend, multiplied by 8 / 1000000, for Mbps."]</td></tr>
                         <tr><td>@Localizer["Disk I/O"]</td><td>@Localizer["Average DskRead and DskWrit, divided by 1048576, for MiB/s."]</td></tr>
                         <tr><td>@Localizer["Load"]</td><td>@Localizer["Average Load1M, Load5M, and Load15M. These are raw load averages, not CPU percentages."]</td></tr>
