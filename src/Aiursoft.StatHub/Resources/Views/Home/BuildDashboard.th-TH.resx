@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>สร้างแดชบอร์ด</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>GPU NVIDIA ที่ใช้งานหนักที่สุดต่อตัวอย่าง: GpuUtilization (0-100%), GpuMemoryUsed และ GpuMemoryTotal (ไบต์, รวมหน่วยความจำแบบรวมบน GB10) และ GpuCount. เป็น Null เมื่อไม่มี GPU NVIDIA</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>นับตัวอย่างที่ถูกเก็บถาวรในแต่ละช่วงเวลาเพื่อดูช่องว่างในการรายงานและการมาถึงเป็นชุด</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>สำหรับตารางภาพรวม ให้จัดกลุ่มตาม ClientId และแสดงค่าเฉลี่ยล่าสุด จุดสูงสุด และ max(ReceivedTime) หลีกเลี่ยงการนำค่าเมตริกที่เลือกจากเวลาที่รับข้อมูลซ้ำกันมาถือเป็นตัวอย่างสุดท้ายที่แม่นยำ</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>แดชบอร์ด Grafana ที่เปรียบเทียบ CPU หน่วยความจำ เครือข่าย การรับส่งข้อมูลเข้า/ออกดิสก์ โหลด และข้อมูลตัวอย่างที่จัดเก็บไว้ของเซิร์ฟเวอร์ StatHub ที่เลือก</value>

@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>ダッシュボードに戻る</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>{0}基のGPUのうち最も負荷の高いGPU</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>最新の PSI 測定値を取得できません。接続状況を確認し、エージェントを更新して、Linux の PSI サポートを確認してください。</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>GPU使用率</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>ハードウェア詳細</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>システム負荷</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>利用不可</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>異常</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>統一メモリ</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>統合メモリ（ホストと共有）</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>稼働時間</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>VRAM使用量</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>表示</value>

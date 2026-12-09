@@ -78,6 +78,9 @@
   <data name="Firewall is disabled" xml:space="preserve">
     <value>Vatrozid je onemogućen</value>
   </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
   <data name="Healthy" xml:space="preserve">
     <value>Zdrav</value>
   </data>

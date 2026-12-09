@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>Voltar ao Painel</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>Mais ocupada de {0} GPUs</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>Medições recentes de PSI não estão disponíveis. Verifique a conectividade, atualize o agente e confirme se o Linux oferece suporte a PSI.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>Uso da GPU</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>Detalhes do Hardware</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>Carga do Sistema</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Indisponível</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Unhealthy</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>Memória Unificada</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>Memória unificada (compartilhada com o host)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Uptime</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>Uso de VRAM</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>Visualizar</value>

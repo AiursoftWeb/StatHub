@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>Créer un tableau de bord</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>GPU NVIDIA le plus sollicité par échantillon : GpuUtilization (0-100 %), GpuMemoryUsed et GpuMemoryTotal (octets, y compris la mémoire unifiée sur GB10), et GpuCount. Null si aucun GPU NVIDIA n&apos;est présent.</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>Comptez les échantillons archivés dans chaque intervalle de temps pour identifier les lacunes de reporting et les arrivées par lots.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>Pour un tableau récapitulatif, regroupez les données par ClientId et affichez les moyennes récentes, les pics et max(ReceivedTime). Ne considérez pas une métrique sélectionnée parmi plusieurs horodatages de réception identiques comme étant celle du dernier échantillon exact.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>Tableau de bord Grafana comparant le processeur, la mémoire, le réseau, les entrées/sorties disque, la charge et les échantillons archivés des serveurs StatHub sélectionnés.</value>

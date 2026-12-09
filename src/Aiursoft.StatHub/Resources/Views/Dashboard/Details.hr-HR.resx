@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>Natrag na nadzornu ploču</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>Najopterećenija od {0} GPU-ja</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -107,6 +110,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>Svježe PSI mjerenja nisu dostupna. Provjerite povezanost, ažurirajte agenta i provjerite podršku za Linux PSI.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>Korištenje GPU-a</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>Detalji hardvera</value>
@@ -234,11 +243,26 @@
   <data name="System Load" xml:space="preserve">
     <value>Opterećenje sustava</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Nedostupno</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Nestabilno</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>Ujedinjena memorija</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>Ujedinjeno memorija (podijeljeno s domaćinom)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Radno vrijeme</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>Korištenje VRAM-a</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>Prikaz</value>

@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>ダッシュボードを作成</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>サンプルごとの最も負荷の高い NVIDIA GPU: GpuUtilization (0-100%)、GpuMemoryUsed および GpuMemoryTotal (バイト、GB10 の統合メモリを含む)、および GpuCount。NVIDIA GPU が存在しない場合は null。</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>各時間バケットでアーカイブされたサンプルの件数をカウントし、レポートの欠落やバッチ到着を確認します。</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>概要テーブルでは、ClientId でグループ化し、最近の平均値、ピーク値、および max(ReceivedTime) を表示します。同一の受信タイムスタンプから選択されたメトリクスを正確な最終サンプルとして扱うことは避けてください。</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>選択した StatHub サーバー間で CPU、メモリ、ネットワーク、ディスク I/O、負荷、アーカイブ済みサンプルを比較する Grafana ダッシュボード。</value>

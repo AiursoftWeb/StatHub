@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>Создать дашборд</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>Самая загруженная GPU NVIDIA в каждом образце: GpuUtilization (0–100%), GpuMemoryUsed и GpuMemoryTotal (байты, включая объединённую память на GB10), а также GpuCount. Значение null, если GPU NVIDIA отсутствует.</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>Подсчитывайте архивные образцы в каждом временном интервале, чтобы выявлять пропуски в отчетах и поступление данных пакетами.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>Для сводной таблицы группируйте по ClientId и отображайте последние средние значения, пиковые значения и max(ReceivedTime). Избегайте интерпретации метрики, выбранной из совпадающих меток времени получения, как точного последнего образца.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>Панель Grafana, сравнивающая загрузку процессора, использование памяти, сети и дискового ввода-вывода, нагрузку и архивные данные по выбранным серверам StatHub.</value>

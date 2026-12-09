@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>Quay lại Bảng điều khiển</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>Bận rộn nhất trong số {0} GPU</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>Hiện không có số liệu PSI mới. Hãy kiểm tra kết nối, cập nhật tác nhân và xác minh Linux có hỗ trợ PSI.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>Sử dụng GPU</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>Thông Tin Phần Cứng</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>Tải Hệ Thống</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Không khả dụng</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Unhealthy</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>Bộ nhớ thống nhất</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>Bộ nhớ thống nhất (chia sẻ với máy chủ)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Uptime</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>Độ sử dụng VRAM</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>Xem</value>

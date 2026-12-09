@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>Takaisin kojelaudalle</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>Tehokkain {0} GPU:sta</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>Uusimpia PSI-mittauksia ei ole saatavilla. Tarkista verkkoyhteys, päivitä agentti ja varmista Linuxin PSI-tuki.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>GPU-käyttö</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>Laitteiston yksityiskohdat</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>Järjestelmän kuormitus</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Ei saatavilla</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Unhealthy</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>Yhdistetty muisti</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>Yhdistetty muisti (jaettu isäntäkoneen kanssa)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Uptime</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>VRAM-käyttö</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>Näytä</value>
