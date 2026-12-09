@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>Izradi nadzornu ploču</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>Najzagušljeniji NVIDIA GPU po uzorku: GpuUtilization (0-100%), GpuMemoryUsed i GpuMemoryTotal (bajtovi, uključujući unificirani memoriju na GB10) i GpuCount. Nula kada NVIDIA GPU nije prisutan.</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>Brojajte arhivirane uzorke u svakom vremenskom intervalu kako biste otkrili praznine u izvještavanju i grupna dolazna dostavljanja.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>Za preglednu tablicu, grupirajte po ClientId i prikazite nedavne prosjeke, vrhove i max(ReceivedTime). Izbjegavajte tretiranje metrike odabrane iz podudarnih vremenskih žigova primanja kao točnog zadnjeg uzorka.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>Grafana nadzorna ploča za usporedbu CPU-a, memorije, mreže, disk I/O, opterećenja i arhiviranih uzoraka na odabranim StatHub poslužiteljima.</value>

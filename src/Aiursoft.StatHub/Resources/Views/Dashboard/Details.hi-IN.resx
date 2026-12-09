@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>डैशबोर्ड पर वापस</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>{0} GPU में सबसे व्यस्त</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>नए PSI माप उपलब्ध नहीं हैं। कनेक्टिविटी जाँचें, एजेंट अपडेट करें और Linux PSI समर्थन की पुष्टि करें।</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>GPU उपयोग</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>हार्डवेयर विवरण</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>सिस्टम लोड</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>उपलब्ध नहीं</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Unhealthy</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>एकीकृत मेमोरी</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>समाकृत स्मृति (होस्ट के साथ साझा)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Uptime</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>VRAM उपयोग</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>दृश्य</value>

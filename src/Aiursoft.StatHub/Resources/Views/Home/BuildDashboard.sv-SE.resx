@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>Skapa en instrumentpanel</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>Mest belastad NVIDIA GPU per prov: GpuUtilization (0-100 %), GpuMemoryUsed och GpuMemoryTotal (byte, inklusive samlad minne på GB10) samt GpuCount. Null när ingen NVIDIA GPU finns.</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>Räkna arkiverade prover i varje tidsintervall för att se rapporteringsluckor och batchankomster.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>För en översiktstabell grupperar du efter ClientId och visar de senaste medelvärdena, toppvärdena och max(ReceivedTime). Betrakta inte ett mätvärde som valts bland flera med samma mottagningstid som det exakta senaste mätvärdet.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>Grafana-dashboard som jämför CPU, minne, nätverk, disk-I/O, belastning och arkiverade prover över valda StatHub-servrar.</value>

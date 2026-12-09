@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>构建仪表板</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>每个采样中负载最高的 NVIDIA GPU：GpuUtilization（0-100%）、GpuMemoryUsed 和 GpuMemoryTotal（字节，包括 GB10 上的统一内存）以及 GpuCount。当不存在 NVIDIA GPU 时为 Null。</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>统计每个时间桶中的归档样本数量，以查看报告间隙和批量到达情况。</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>对于概览表，请按 ClientId 分组，并显示近期的平均值、峰值以及 max(ReceivedTime)。避免将从相同接收时间戳中选取的指标视为精确的最后一个样本。</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>用于比较所选 StatHub 服务器的 CPU、内存、网络、磁盘 I/O、负载和归档样本的 Grafana 仪表板</value>

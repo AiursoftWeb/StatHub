@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>Înapoi la Panoul de Control</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>Cea mai aglomerată dintre {0} GPU-uri</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>Măsurătorile PSI recente nu sunt disponibile. Verificați conectivitatea, actualizați agentul și verificați compatibilitatea Linux cu PSI.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>Utilizare GPU</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>Detalii Hardware</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>Încărcare Sistem</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Indisponibil</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Unhealthy</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>Memorie unificată</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>Memorie unificată (partajată cu gazda)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Uptime</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>Utilizare VRAM</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>Vezi</value>

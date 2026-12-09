@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>Tạo bảng điều khiển</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>GPU NVIDIA bận nhất theo từng mẫu: GpuUtilization (0-100%), GpuMemoryUsed và GpuMemoryTotal (byte, bao gồm bộ nhớ thống nhất trên GB10), và GpuCount. Giá trị là Null khi không có GPU NVIDIA.</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>Đếm số mẫu đã lưu trữ trong mỗi khoảng thời gian để phát hiện các khoảng trống trong báo cáo và các đợt dữ liệu đến theo lô.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>Đối với bảng tổng quan, hãy nhóm theo ClientId và hiển thị các giá trị trung bình, đỉnh gần đây cùng max(ReceivedTime). Không nên xem một chỉ số được chọn từ các dấu thời gian nhận trùng nhau là mẫu cuối cùng chính xác.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>Bảng điều khiển Grafana so sánh CPU, bộ nhớ, mạng, I/O đĩa, tải và các mẫu dữ liệu đã lưu trữ trên những máy chủ StatHub được chọn.</value>

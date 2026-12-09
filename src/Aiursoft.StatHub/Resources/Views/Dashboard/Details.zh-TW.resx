@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>返回儀表板</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>{0} 顆 GPU 中負載最高者</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>目前沒有可用的最新 PSI 測量資料。請檢查連線、更新代理程式，並確認 Linux 支援 PSI。</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>GPU 使用率</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>硬體詳細資訊</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>系統負載</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>無法使用</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>不健康</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>統一記憶體</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>統一記憶體（與主機共享）</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>執行時間</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>VRAM 使用量</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>檢視</value>

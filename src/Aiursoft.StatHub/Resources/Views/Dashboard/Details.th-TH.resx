@@ -36,6 +36,9 @@
   <data name="Back to Dashboard" xml:space="preserve">
     <value>กลับไปที่แดชบอร์ด</value>
   </data>
+  <data name="Busiest of {0} GPUs" xml:space="preserve">
+    <value>GPU ที่ใช้งานหนักที่สุดในจำนวน {0} ตัว</value>
+  </data>
   <data name="CPU %" xml:space="preserve">
     <value>CPU %</value>
   </data>
@@ -116,6 +119,12 @@
   </data>
   <data name="Fresh PSI measurements are unavailable. Check connectivity, update the agent and verify Linux PSI support." xml:space="preserve">
     <value>ไม่มีข้อมูล PSI ล่าสุด ตรวจสอบการเชื่อมต่อ อัปเดตเอเจนต์ และตรวจสอบว่า Linux รองรับ PSI</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="GPU Usage" xml:space="preserve">
+    <value>การใช้ GPU</value>
   </data>
   <data name="Hardware Details" xml:space="preserve">
     <value>รายละเอียดฮาร์ดแวร์</value>
@@ -246,11 +255,26 @@
   <data name="System Load" xml:space="preserve">
     <value>โหลดระบบ</value>
   </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>ไม่พร้อมใช้งาน</value>
+  </data>
   <data name="Unhealthy" xml:space="preserve">
     <value>Unhealthy</value>
   </data>
+  <data name="Unified Memory" xml:space="preserve">
+    <value>หน่วยความจำรวม</value>
+  </data>
+  <data name="Unified memory (shared with host)" xml:space="preserve">
+    <value>หน่วยความจำรวม (ใช้ร่วมกันกับโฮสต์)</value>
+  </data>
   <data name="Uptime" xml:space="preserve">
     <value>Uptime</value>
+  </data>
+  <data name="VRAM" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="VRAM Usage" xml:space="preserve">
+    <value>การใช้งาน VRAM</value>
   </data>
   <data name="View" xml:space="preserve">
     <value>ดู</value>

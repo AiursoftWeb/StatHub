@@ -51,6 +51,9 @@
   <data name="Build Dashboard" xml:space="preserve">
     <value>Zbuduj panel</value>
   </data>
+  <data name="Busiest NVIDIA GPU per sample: GpuUtilization (0-100%), GpuMemoryUsed and GpuMemoryTotal (bytes, including unified memory on GB10), and GpuCount. Null when no NVIDIA GPU is present." xml:space="preserve">
+    <value>Najbardziej obciążony GPU NVIDIA w próbce: GpuUtilization (0–100%), GpuMemoryUsed i GpuMemoryTotal (bajty, w tym pamięć zjednoczona w GB10) oraz GpuCount. Wartość Null, gdy nie ma GPU NVIDIA.</value>
+  </data>
   <data name="Count archived samples in each time bucket to see reporting gaps and batch arrivals." xml:space="preserve">
     <value>Policz archiwizowane próbki w każdym przedziale czasowym, aby wykryć przerwy w raportowaniu i partie dostaw.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>W tabeli przeglądowej grupuj wg ClientId i wyświetlaj ostatnie średnie, szczyty oraz max(ReceivedTime). Unikaj traktowania metryki wybranej z równych znaczników czasu odbioru jako dokładnej ostatniej próbki.</value>
+  </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
   </data>
   <data name="Grafana dashboard comparing CPU, memory, network, disk I/O, load, and archived samples across selected StatHub servers." xml:space="preserve">
     <value>Panel Grafany porównujący użycie procesora i pamięci, ruch sieciowy, operacje wejścia/wyjścia dysku, obciążenie oraz zarchiwizowane próbki dla wybranych serwerów StatHub.</value>

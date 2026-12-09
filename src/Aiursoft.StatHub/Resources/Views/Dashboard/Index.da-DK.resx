@@ -141,6 +141,9 @@
   <data name="Firewall is disabled" xml:space="preserve">
     <value>Firewall er deaktiveret</value>
   </data>
+  <data name="GPU" xml:space="preserve">
+    <value>GPU</value>
+  </data>
   <data name="Healthy" xml:space="preserve">
     <value>Sund</value>
   </data>
