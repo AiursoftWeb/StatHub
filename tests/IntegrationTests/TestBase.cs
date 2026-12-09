@@ -13,16 +13,17 @@ namespace Aiursoft.StatHub.Tests.IntegrationTests;
 public abstract class TestBase
 {
     protected int Port => Http.BaseAddress!.Port;
+    protected readonly CookieContainer Cookies;
     protected readonly HttpClient Http;
     protected IHost? Server;
     private string? _storagePath;
 
     protected TestBase()
     {
-        var cookieContainer = new CookieContainer();
+        Cookies = new CookieContainer();
         var handler = new HttpClientHandler
         {
-            CookieContainer = cookieContainer,
+            CookieContainer = Cookies,
             AllowAutoRedirect = false
         };
         Http = new HttpClient(handler);

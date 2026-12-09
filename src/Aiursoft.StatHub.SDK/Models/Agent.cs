@@ -31,6 +31,7 @@ public class Agent
     public readonly MessageStageLast<double> Load1M;
     public readonly MessageStageLast<double> Load5M;
     public readonly MessageStageLast<double> Load15M;
+    public readonly MessageStageLast<GpuInfo?> Gpu;
 
     private readonly ResourceHealthTracker _health = new();
     private readonly TimeProvider _clock;
@@ -96,6 +97,10 @@ public class Agent
         Stats.Map(stat => stat.Load5M).Subscribe(Load5M);
         Load15M = new MessageStageLast<double>();
         Stats.Map(stat => stat.Load15M).Subscribe(Load15M);
+
+        Gpu = new MessageStageLast<GpuInfo?>();
+        Stats.Map(stat => stat.Gpu).Subscribe(Gpu);
+
         Stats.Subscribe(sample =>
         {
             _health.Observe(sample, GetDiskUseRatio(), _clock.GetUtcNow().UtcDateTime, BootTime);
@@ -152,6 +157,11 @@ public class Agent
     public LoadInfo GetLoad()
     {
         return new LoadInfo(Load1M.Stage, Load5M.Stage, Load15M.Stage);
+    }
+
+    public GpuInfo? GetGpu()
+    {
+        return Gpu.Stage is { IsValid: true } gpu ? gpu : null;
     }
 
     public DateTime LastUpdate { get; set; } = DateTime.UtcNow;

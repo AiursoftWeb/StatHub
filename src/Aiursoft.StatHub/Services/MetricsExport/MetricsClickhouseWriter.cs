@@ -9,6 +9,15 @@ public sealed class MetricsClickhouseWriter(IOptions<MetricsExportOptions> optio
     private readonly MetricsExportOptions _options = options.Value;
     private bool _initialized;
 
+    public static string MapColumnType(Type clrType)
+    {
+        if (clrType == typeof(DateTime)) return "DateTime64(3, 'UTC')";
+        if (clrType == typeof(double?)) return "Nullable(Float64)";
+        if (clrType == typeof(long?)) return "Nullable(Int64)";
+        if (clrType == typeof(int?)) return "Nullable(Int32)";
+        return ClickhouseTypeMapper.MapClrTypeToChType(clrType);
+    }
+
     public async Task WriteAsync(IReadOnlyList<MetricsSample> samples)
     {
         if (!_options.Enabled || samples.Count == 0) return;
@@ -24,11 +33,7 @@ public sealed class MetricsClickhouseWriter(IOptions<MetricsExportOptions> optio
             await initializer.ExecuteScalarAsync<object>($"CREATE DATABASE IF NOT EXISTS {database}");
             // ReplacingMergeTree plus FINAL gives immediate idempotence, including uncertain write results.
             var columns = typeof(MetricsSample).GetProperties().Select(property =>
-                $"{ClickhouseIdentifier.Quote(property.Name)} " +
-                (property.PropertyType == typeof(DateTime)
-                    ? "DateTime64(3, 'UTC')"
-                    : property.PropertyType == typeof(double?) ? "Nullable(Float64)"
-                    : ClickhouseTypeMapper.MapClrTypeToChType(property.PropertyType)));
+                $"{ClickhouseIdentifier.Quote(property.Name)} {MapColumnType(property.PropertyType)}");
             var ttl = _options.RetentionDays > 0 ? $" TTL SampleTime + INTERVAL {_options.RetentionDays} DAY" : string.Empty;
             await context.ExecuteScalarAsync<object>($"""
                 CREATE TABLE IF NOT EXISTS ServerMetrics ({string.Join(", ", columns)})
@@ -39,8 +44,9 @@ public sealed class MetricsClickhouseWriter(IOptions<MetricsExportOptions> optio
             // CREATE IF NOT EXISTS leaves existing retention unchanged; update it on initialization too.
             if (_options.RetentionDays > 0)
                 await context.ExecuteScalarAsync<object>($"ALTER TABLE ServerMetrics MODIFY TTL SampleTime + INTERVAL {_options.RetentionDays} DAY");
-            // Additive evolution: historical/older-agent samples retain NULL pressure values.
+            // Additive evolution: historical/older-agent samples retain NULL pressure and GPU values.
             await context.ExecuteScalarAsync<object>("ALTER TABLE ServerMetrics ADD COLUMN IF NOT EXISTS PressureCpu Nullable(Float64), ADD COLUMN IF NOT EXISTS PressureMemory Nullable(Float64), ADD COLUMN IF NOT EXISTS PressureIo Nullable(Float64)");
+            await context.ExecuteScalarAsync<object>("ALTER TABLE ServerMetrics ADD COLUMN IF NOT EXISTS GpuUtilization Nullable(Float64), ADD COLUMN IF NOT EXISTS GpuMemoryUsed Nullable(Int64), ADD COLUMN IF NOT EXISTS GpuMemoryTotal Nullable(Int64), ADD COLUMN IF NOT EXISTS GpuCount Nullable(Int32)");
             await context.ExecuteScalarAsync<object>("CREATE OR REPLACE VIEW ServerMetricsLatest AS SELECT * FROM ServerMetrics FINAL");
             _initialized = true;
         }

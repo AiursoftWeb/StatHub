@@ -29,6 +29,7 @@ public class MetricsExportTests
         var first = new DstatResult("1 2 90 3 4 100M 200M 30M 40M 50M 60M 70M 80M 0.1 0.2 0.3");
         var second = new DstatResult("5 6 80 7 2 110M 210M 31M 41M 51M 61M 71M 81M 0.4 0.5 0.6");
         first.Pressure = new PressureInfo(12.5, 2.5, 6.5);
+        first.Gpu = new GpuInfo(78.0, 22_000_000_000L, 25_769_803_776L, "NVIDIA GeForce RTX 3090", Count: 2, IsUnifiedMemory: false);
         var firstTime = new DateTime(2026, 10, 21, 8, 0, 1, DateTimeKind.Utc);
         first.SampleTime = firstTime;
         second.SampleTime = firstTime.AddSeconds(1);
@@ -66,8 +67,29 @@ public class MetricsExportTests
             Assert.AreEqual(12.5, row.PressureCpu);
             Assert.AreEqual(2.5, row.PressureMemory);
             Assert.AreEqual(6.5, row.PressureIo);
+            Assert.AreEqual(78.0, row.GpuUtilization);
+            Assert.AreEqual(22_000_000_000L, row.GpuMemoryUsed);
+            Assert.AreEqual(25_769_803_776L, row.GpuMemoryTotal);
+            Assert.AreEqual(2, row.GpuCount);
+
+            var firstValues = row.ToRow();
+            Assert.AreEqual(typeof(MetricsSample).GetProperties().Length, firstValues.Length);
+            Assert.AreEqual(78.0, firstValues[^4]);
+            Assert.AreEqual(22_000_000_000L, firstValues[^3]);
+            Assert.AreEqual(25_769_803_776L, firstValues[^2]);
+            Assert.AreEqual(2, firstValues[^1]);
+
             Assert.IsNull(batch[1].PressureCpu);
-            Assert.AreEqual(DBNull.Value, batch[1].ToRow()[^1]);
+            Assert.IsNull(batch[1].GpuUtilization);
+            Assert.IsNull(batch[1].GpuMemoryUsed);
+            Assert.IsNull(batch[1].GpuMemoryTotal);
+            Assert.IsNull(batch[1].GpuCount);
+            var secondValues = batch[1].ToRow();
+            Assert.AreEqual(DBNull.Value, secondValues[^5]);
+            Assert.AreEqual(DBNull.Value, secondValues[^4]);
+            Assert.AreEqual(DBNull.Value, secondValues[^3]);
+            Assert.AreEqual(DBNull.Value, secondValues[^2]);
+            Assert.AreEqual(DBNull.Value, secondValues[^1]);
             Assert.AreEqual(firstTime.AddSeconds(1), batch[1].SampleTime);
             Assert.AreEqual(5, batch[1].CpuUsr);
             return Task.CompletedTask;
@@ -77,11 +99,52 @@ public class MetricsExportTests
     }
 
     [TestMethod]
+    public async Task InvalidGpuMetricsExportAsNullNotZero()
+    {
+        var buffer = Buffer();
+        var invalid = new DstatResult("0 0 100 0 0 100M 200M 0 0 0 0 0 0 0.1 0.2 0.3")
+        {
+            Gpu = new GpuInfo(150.0, 200, 100, "Bad GPU", Count: 1)
+        };
+        buffer.Capture("server", "host", invalid, DateTime.UtcNow);
+        await buffer.FlushAsync(batch =>
+        {
+            var row = batch.Single();
+            Assert.IsNull(row.GpuUtilization);
+            Assert.IsNull(row.GpuMemoryUsed);
+            Assert.IsNull(row.GpuMemoryTotal);
+            Assert.IsNull(row.GpuCount);
+            var values = row.ToRow();
+            Assert.AreEqual(DBNull.Value, values[^4]);
+            Assert.AreEqual(DBNull.Value, values[^3]);
+            Assert.AreEqual(DBNull.Value, values[^2]);
+            Assert.AreEqual(DBNull.Value, values[^1]);
+            return Task.CompletedTask;
+        });
+    }
+
+    [TestMethod]
+    public void ClickhouseColumnTypeMappingCoversAllMetricsSampleProperties()
+    {
+        var mapped = typeof(MetricsSample)
+            .GetProperties()
+            .ToDictionary(p => p.Name, p => MetricsClickhouseWriter.MapColumnType(p.PropertyType));
+
+        Assert.AreEqual("DateTime64(3, 'UTC')", mapped[nameof(MetricsSample.SampleTime)]);
+        Assert.AreEqual("Nullable(Float64)", mapped[nameof(MetricsSample.PressureCpu)]);
+        Assert.AreEqual("Nullable(Float64)", mapped[nameof(MetricsSample.GpuUtilization)]);
+        Assert.AreEqual("Nullable(Int64)", mapped[nameof(MetricsSample.GpuMemoryUsed)]);
+        Assert.AreEqual("Nullable(Int64)", mapped[nameof(MetricsSample.GpuMemoryTotal)]);
+        Assert.AreEqual("Nullable(Int32)", mapped[nameof(MetricsSample.GpuCount)]);
+    }
+
+    [TestMethod]
     public async Task OldClientsHaveExplicitReceiptTimeAndStableRetryIdentity()
     {
         var old = JsonConvert.DeserializeObject<DstatResult>("{\"CpuUsr\":5}")!;
         Assert.IsNull(old.SampleTime);
         Assert.AreEqual(Guid.Empty, old.SampleId);
+        Assert.IsNull(old.Gpu);
         var buffer = Buffer();
         var received = DateTime.UtcNow;
         buffer.Capture("old-client", "host", old, received);
@@ -90,6 +153,7 @@ public class MetricsExportTests
         {
             Assert.IsFalse(batch[0].HasSampleTime);
             Assert.AreEqual(received, batch[0].SampleTime);
+            Assert.IsNull(batch[0].GpuUtilization);
             id = batch[0].SampleId;
             Assert.AreNotEqual(Guid.Empty, id);
             throw new IOException("Unknown write result");
@@ -180,12 +244,16 @@ public class MetricsExportTests
     [TestMethod]
     public void SamplingTimeAndIdentitySurviveTransport()
     {
-        var sample = new DstatResult("1 2 97 0 0 100M 200M 0 0 0 0 0 0 0.5 0.6 0.7");
+        var sample = new DstatResult("1 2 97 0 0 100M 200M 0 0 0 0 0 0 0.5 0.6 0.7")
+        {
+            Gpu = new GpuInfo(42.5, 96_800L * 1024 * 1024, 121_800L * 1024 * 1024, "NVIDIA GB10", Count: 1, IsUnifiedMemory: true)
+        };
         Assert.AreNotEqual(Guid.Empty, sample.SampleId);
         Assert.IsNotNull(sample.SampleTime);
         var copy = JsonConvert.DeserializeObject<DstatResult>(JsonConvert.SerializeObject(sample))!;
         Assert.AreEqual(sample.SampleId, copy.SampleId);
         Assert.AreEqual(sample.SampleTime, copy.SampleTime);
+        Assert.AreEqual(sample.Gpu, copy.Gpu);
     }
 
     [TestMethod]
@@ -272,5 +340,4 @@ public class MetricsExportTests
         buffer.Capture("selected", "host", new DstatResult(), DateTime.UtcNow);
         Assert.AreEqual(1, await buffer.FlushAsync(_ => Task.CompletedTask));
     }
-
 }

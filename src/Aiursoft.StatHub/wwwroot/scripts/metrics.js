@@ -406,3 +406,137 @@ const startDiskChart = function (machineId) {
         chartData.datasets[1].data[chartData.datasets[1].data.length - 1] = evt.data;
     });
 };
+
+// --- 6. GPU Utilization Chart ---
+
+const startGpuChart = function (machineId) {
+    const canvas = document.getElementById('gpuChart');
+    if (!canvas) {
+        return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    const chartData = {
+        labels: Array(30).fill(''),
+        datasets: [{
+            label: "GPU",
+            borderColor: '#76b900',
+            backgroundColor: '#76b90066',
+            fill: true,
+            data: Array(30).fill(NaN),
+            tension: 0.1
+        }]
+    };
+
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: chartData,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: false,
+                tooltip: {
+                    enabled: true,
+                    callbacks: {
+                        label: t => `${Number(t.parsed.y).toFixed(1)} %`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    title: { display: false },
+                    min: 0,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    const socketUrl = getWSAddress() + "/metrics/" + machineId + "/gpu.ws";
+    createRobustWebSocket(socketUrl, function (evt) {
+        const value = parseFloat(evt.data);
+        if (Number.isNaN(value)) {
+            return;
+        }
+        setTimeout(function () {
+            chartData.labels.shift();
+            chartData.labels.push('');
+            chartData.datasets[0].data.shift();
+            chartData.datasets[0].data.push(value);
+            chart.update('none');
+        }, 0);
+    });
+};
+
+// --- 7. GPU VRAM Chart ---
+
+const startGpuMemChart = function (machineId, initialTotalBytes) {
+    const canvas = document.getElementById('gpuMemChart');
+    if (!canvas) {
+        return;
+    }
+
+    let currentTotalBytes = Number(initialTotalBytes) || 0;
+    const ctx = canvas.getContext('2d');
+    const chartData = {
+        labels: Array(30).fill(''),
+        datasets: [{
+            label: "VRAM",
+            borderColor: '#16a085',
+            backgroundColor: '#16a08566',
+            fill: true,
+            data: Array(30).fill(NaN),
+            tension: 0.1
+        }]
+    };
+
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: chartData,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: false,
+                tooltip: {
+                    enabled: true,
+                    callbacks: {
+                        label: t => currentTotalBytes > 0
+                            ? `${humanReadableByteText(t.parsed.y)} / ${humanReadableByteText(currentTotalBytes)} (${(t.parsed.y / currentTotalBytes * 100).toFixed(0)}%)`
+                            : humanReadableByteText(t.parsed.y)
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    title: { display: false },
+                    ticks: {
+                        callback: t => humanReadableByteText(t)
+                    },
+                    min: 0,
+                    max: currentTotalBytes > 0 ? currentTotalBytes : undefined
+                }
+            }
+        }
+    });
+
+    const socketUrl = getWSAddress() + "/metrics/" + machineId + "/gpu-mem.ws";
+    createRobustWebSocket(socketUrl, function (evt) {
+        const parts = String(evt.data).split(',');
+        const used = Number(parts[0]);
+        const total = parts.length > 1 ? Number(parts[1]) : 0;
+        if (Number.isNaN(used)) {
+            return;
+        }
+        setTimeout(function () {
+            if (!Number.isNaN(total) && total > 0) {
+                currentTotalBytes = total;
+                chart.options.scales.y.max = total;
+            }
+            chartData.labels.shift();
+            chartData.labels.push('');
+            chartData.datasets[0].data.shift();
+            chartData.datasets[0].data.push(used);
+            chart.update('none');
+        }, 0);
+    });
+};

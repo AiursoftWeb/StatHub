@@ -6,6 +6,7 @@
 @{
     var showLast30 = ViewBag.Last30Seconds as bool? ?? false;
     var unit = showLast30 ? "/s" : string.Empty;
+    var hasAnyGpu = Model.Agents.Any(a => a.GetGpu() != null);
     var allHealthReports = Model.Agents.Select(a => a.GetHealthReport()).ToList();
     var totalAgents = allHealthReports.Count;
     var healthyAgents = allHealthReports.Count(h => h.Status == AgentStatus.Healthy);
@@ -158,6 +159,10 @@
                             <th>@Localizer["CPU Usage"]</th>
                             <th class="d-none d-lg-table-cell">@Localizer["Used at"]</th>
                             <th>@Localizer["RAM Usage"]</th>
+                            @if (hasAnyGpu)
+                            {
+                                <th>@Localizer["GPU"]</th>
+                            }
                                 @if (showLast30)
                                 {
                                     <th class="d-none d-md-table-cell">@Localizer["Net Receiving"]</th>
@@ -183,6 +188,7 @@
                             {
                                 var health = agent.GetHealthReport();
                                 var mem = agent.GetMemUsed();
+                                var gpu = agent.GetGpu();
                                 var net = showLast30 ? agent.GetNetworkLast30Seconds() : agent.GetNetwork();
                                 var disk = showLast30 ? agent.GetDiskLast30Seconds() : agent.GetDisk();
                                 var osFirstTwoWords = string.Join(" ", agent.OsName.Split(' ').Take(2)).Trim();
@@ -299,6 +305,39 @@
                                                 <div class="progress-bar-striped bg-warning" role="progressbar" style="width: @(mem.CacheRate)%" aria-valuenow="@(mem.CacheRate)" aria-valuemin="0" aria-valuemax="100" data-bs-toggle="tooltip" data-placement="bottom" title="Cache RAM: @mem.Cache.HumanReadableSize()"></div>
                                             </div>
                                         </td>
+
+                                        @if (hasAnyGpu)
+                                        {
+                                            if (gpu != null)
+                                            {
+                                                var gpuLabel = gpu.Name ?? "NVIDIA GPU";
+                                                var gpuUtilWidth = Math.Clamp(gpu.Utilization, 0, 100).ToString(CultureInfo.InvariantCulture);
+                                                var vramSummary = gpu.MemoryUsed is { } used && gpu.MemoryTotal is { } total && gpu.MemoryUsedRate is { } rate
+                                                    ? $" | VRAM: {used.HumanReadableSize()} / {total.HumanReadableSize()} ({rate.ToString("F0", CultureInfo.CurrentCulture)}%)" + (gpu.IsUnifiedMemory ? " [Unified]" : string.Empty)
+                                                    : string.Empty;
+                                                var gpuTooltip = (gpu.Count > 1 ? $"{gpuLabel} ({gpu.Count}x, busiest)" : gpuLabel) +
+                                                                 $": {gpu.Utilization.ToString("F0", CultureInfo.CurrentCulture)}%{vramSummary}";
+                                                <td data-sort="@gpu.Utilization.ToString(CultureInfo.InvariantCulture)">
+                                                    <div class="d-flex flex-column w-100" data-bs-toggle="tooltip" data-placement="bottom" title="@gpuTooltip">
+                                                        <span class="me-2 mb-1 text-muted">
+                                                            @gpu.Utilization.ToString("F0", CultureInfo.CurrentCulture)%@if (gpu.MemoryUsedRate is { } memRate)
+                                                            {
+                                                                <small class="ms-1">(@memRate.ToString("F0", CultureInfo.CurrentCulture)%)</small>
+                                                            }
+                                                        </span>
+                                                        <div class="progress progress-sm w-100">
+                                                            <div class="progress-bar bg-primary" role="progressbar"
+                                                                 style="width: @(gpuUtilWidth)%"
+                                                                 aria-valuenow="@gpuUtilWidth" aria-valuemin="0" aria-valuemax="100"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            }
+                                            else
+                                            {
+                                                <td data-sort="-1"><span class="text-muted">—</span></td>
+                                            }
+                                        }
 
                                         <td class="d-none d-md-table-cell" data-sort="@net.Recv">
                                         @net.Recv.HumanReadableSize()@unit
