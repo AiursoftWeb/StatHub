@@ -13,11 +13,11 @@
     <InternalsVisibleTo Include="Aiursoft.StatHub.Tests"></InternalsVisibleTo>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Aiursoft.AlertCenter.SDK" Version="10.13.1" />
-    <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.21" />
-    <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.30" />
-    <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.32" />
-    <PackageReference Include="Aiursoft.Scanner" Version="10.0.16" />
+    <PackageReference Include="Aiursoft.AlertCenter.SDK" Version="10.14.0" />
+    <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.22" />
+    <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.31" />
+    <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.33" />
+    <PackageReference Include="Aiursoft.Scanner" Version="10.0.17" />
     <PackageReference Include="Aiursoft.UiStack" Version="10.1.6" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
@@ -26,8 +26,8 @@
     </PackageReference>
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
-    <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.43" />
-    <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.17" />
+    <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.44" />
+    <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.18" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Aiursoft.StatHub.InMemory\Aiursoft.StatHub.InMemory.csproj" />
