@@ -14,6 +14,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Aiursoft.AlertCenter.SDK" Version="10.14.1" />
+    <PackageReference Include="Aiursoft.Dotlang.Analyzers" Version="10.0.79">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.22" />
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.31" />
     <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.33" />
