@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="(15m, Online Agents)" xml:space="preserve">
-    <value>（15分鐘，線上终端）</value>
+    <value>（15 分鐘，線上代理程式）</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>內建基於角色的存取控制（RBAC）系統，用於細粒度的權限管理。</value>
@@ -46,13 +45,13 @@
     <value>新增伺服器</value>
   </data>
   <data name="Agents Dashboard" xml:space="preserve">
-    <value>终端程式儀表板</value>
+    <value>代理程式儀表板</value>
   </data>
   <data name="Agents Status Monitor" xml:space="preserve">
-    <value>终端程式狀態監視器</value>
+    <value>代理程式狀態監視器</value>
   </data>
   <data name="Agents with Alerts" xml:space="preserve">
-    <value>警示终端程式</value>
+    <value>警示代理程式</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有相依元件都會自動註冊，並始終可透過建構函式注入使用。</value>
@@ -187,7 +186,7 @@
     <value>作業系統</value>
   </data>
   <data name="Offline Agents" xml:space="preserve">
-    <value>離線终端</value>
+    <value>離線代理程式</value>
   </data>
   <data name="Open ports:" xml:space="preserve">
     <value>開放連線的連接埠：</value>
@@ -225,7 +224,7 @@
   <data name="Servers" xml:space="preserve">
     <value>伺服器</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>智慧深色模式，可自動適應使用者的系統設定。</value>
   </data>
   <data name="Status" xml:space="preserve">
@@ -238,7 +237,7 @@
     <value>這是一個模板專案，我們將在此開啟探索之旅...</value>
   </data>
   <data name="Total Agents" xml:space="preserve">
-    <value>總终端程式數</value>
+    <value>代理程式總數</value>
   </data>
   <data name="Used at" xml:space="preserve">
     <value>使用於</value>

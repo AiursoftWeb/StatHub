@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,34 +21,34 @@
     <value>（以 systemd 服務形式運行）</value>
   </data>
   <data name="Add a New agent" xml:space="preserve">
-    <value>新增终端程式</value>
+    <value>新增代理程式</value>
   </data>
   <data name="Add a new agent to monitor -" xml:space="preserve">
-    <value>新增终端程式以監控 -</value>
+    <value>新增代理程式以監控 -</value>
   </data>
   <data name="AnduinOS 1.1 and above" xml:space="preserve">
     <value>AnduinOS 1.1 及以上版本</value>
   </data>
   <data name="Configures the agent to report to:" xml:space="preserve">
-    <value>設定终端程式回報至：</value>
+    <value>設定代理程式回報至：</value>
   </data>
   <data name="Current server SDK" xml:space="preserve">
     <value>目前伺服器 SDK</value>
   </data>
   <data name="Downloads the latest &lt;code&gt;Aiursoft.StatHub.Client&lt;/code&gt; agent." xml:space="preserve">
-    <value>下載最新的 &lt;code&gt;Aiursoft.StatHub.Client&lt;/code&gt; 终端程式。</value>
+    <value>下載最新的 &lt;code&gt;Aiursoft.StatHub.Client&lt;/code&gt; 代理程式。</value>
   </data>
   <data name="Latest agent version" xml:space="preserve">
-    <value>最新终端程式版本</value>
+    <value>最新代理程式版本</value>
   </data>
   <data name="Run the following command on your Linux machine to install the agent and register it as a service. This will automatically connect it to this server." xml:space="preserve">
-    <value>請在您的 Linux 機器上執行以下指令以安裝终端程式並將其註冊為服務。這將自動使其連線到此伺服器。</value>
+    <value>請在您的 Linux 機器上執行以下指令以安裝代理程式並將其註冊為服務。這將自動使其連線到此伺服器。</value>
   </data>
   <data name="Run the following command on your Linux machine to uninstall the agent and remove all associated files and services." xml:space="preserve">
     <value>在您的 Linux 機器上執行以下指令以卸除代理程式並移除所有關聯的檔案與服務。</value>
   </data>
   <data name="Sets up a &lt;code&gt;systemd&lt;/code&gt; service to run the agent." xml:space="preserve">
-    <value>設定一個 &lt;code&gt;systemd&lt;/code&gt; 服務來運行终端程式。</value>
+    <value>設定一個 &lt;code&gt;systemd&lt;/code&gt; 服務來運行代理程式。</value>
   </data>
   <data name="Sets up a &lt;code&gt;systemd&lt;/code&gt; timer to automatically update the agent daily." xml:space="preserve">
     <value>設定一個 &lt;code&gt;systemd&lt;/code&gt; 定時器，以每日自動更新代理程式。</value>

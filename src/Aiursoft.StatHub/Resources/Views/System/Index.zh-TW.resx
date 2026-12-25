@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,7 +20,7 @@
       <data name=".NET Version" xml:space="preserve">
     <value>.NET 版本</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>應用程式的伺服器環境、處理程序及目前請求內容的概觀。</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
@@ -70,7 +69,7 @@
     <value>GC 模式</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>處理程序計數</value>
+    <value>控制代碼計數</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>標頭</value>
@@ -139,7 +138,7 @@
     <value>資料列數</value>
   </data>
   <data name="Scheme" xml:space="preserve">
-    <value>通訊協定</value>
+    <value>協定配置</value>
   </data>
   <data name="Server &amp; Process Information" xml:space="preserve">
     <value>伺服器與處理程序資訊</value>
@@ -160,7 +159,7 @@
     <value>資料表</value>
   </data>
   <data name="This will gracefully shut down the application. A process manager is expected to restart it." xml:space="preserve">
-    <value>這將會優雅地關閉應用程式。預期進程管理器會重新啟動它。</value>
+    <value>這將會安全地關閉應用程式。預期處理程序管理員會重新啟動它。</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
     <value>執行緒數目</value>

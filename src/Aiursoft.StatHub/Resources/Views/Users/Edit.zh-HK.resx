@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -42,11 +41,11 @@
   <data name="Email Address" xml:space="preserve">
     <value>電郵地址</value>
   </data>
-  <data name="Leave blank if you don&apos;t want to change the password." xml:space="preserve">
+  <data name="Leave blank if you don't want to change the password." xml:space="preserve">
     <value>如不想更改密碼，請留空。</value>
   </data>
   <data name="Modify user details or manage their assigned roles below." xml:space="preserve">
-    <value>修改用戶詳細資料或管理其分配嘅角色如下。</value>
+    <value>在下方修改用戶詳細資料或管理其獲指派的角色。</value>
   </data>
   <data name="New Password" xml:space="preserve">
     <value>新密碼</value>
@@ -60,7 +59,7 @@
   <data name="Save User Details" xml:space="preserve">
     <value>儲存用戶詳細資料</value>
   </data>
-  <data name="This user account is synchronized with an OpenID Connect (OIDC) provider. Any modifications made here (e.g., to the display name or email) may be overwritten during the next data sync. For permanent changes, please update the user&apos;s profile directly on your OIDC provider." xml:space="preserve">
+  <data name="This user account is synchronized with an OpenID Connect (OIDC) provider. Any modifications made here (e.g., to the display name or email) may be overwritten during the next data sync. For permanent changes, please update the user's profile directly on your OIDC provider." xml:space="preserve">
     <value>此用戶帳戶已與 OpenID Connect (OIDC) 供應商同步。在此處所作的任何修改（例如顯示名稱或電郵地址）可能會於下次數據同步時被覆蓋。如需永久變更，請直接於您的 OIDC 供應商更新用戶檔案。</value>
   </data>
   <data name="Username" xml:space="preserve">

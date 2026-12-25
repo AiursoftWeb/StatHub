@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>1. Ενεργοποίηση εξαγωγής ClickHouse</value>
   </data>
   <data name="2. Check your first batch" xml:space="preserve">
-    <value>2. Ελέγξτε το πρώτο σας παρτί</value>
+    <value>2. Ελέγξτε την πρώτη σας παρτίδα</value>
   </data>
   <data name="3. Connect Grafana to ClickHouse" xml:space="preserve">
     <value>3. Συνδέστε το Grafana με το ClickHouse</value>
@@ -34,7 +33,7 @@
     <value>5. Δημιουργήστε τα πάνελ πόρων σας</value>
   </data>
   <data name="A StatHub dashboard in Grafana: select several servers to compare their resource history, or choose one for a closer look. Open the image to view it at full size." xml:space="preserve">
-    <value>Ένα tableau StatHub στο Grafana: επιλέξτε πολλαπλούς διακομιστές για να συγκρίνετε το ιστορικό των πόρων τους ή επιλέξτε έναν για μια πιο προσεκτική εξερεύνηση. Ανοίξτε την εικόνα για να την görüntέτε σε πλήρες μέγεθος.</value>
+    <value>Ένας πίνακας ελέγχου StatHub στο Grafana: επιλέξτε πολλούς διακομιστές για να συγκρίνετε το ιστορικό των πόρων τους ή επιλέξτε έναν για πιο αναλυτική προβολή. Ανοίξτε την εικόνα για προβολή σε πλήρες μέγεθος.</value>
   </data>
   <data name="Add a Time series visualization with your ClickHouse data source and SQL query type Time series. Start with CPU average and peak:" xml:space="preserve">
     <value>Προσθέστε μια απεικόνιση χρονοσειράς με την πηγή δεδομένων ClickHouse και τύπο ερωτήματος SQL «Χρονοσειρά». Ξεκινήστε με τον μέσο όρο και τη μέγιστη τιμή της CPU:</value>
@@ -66,8 +65,8 @@
   <data name="Disk I/O" xml:space="preserve">
     <value>Εισόδος/Έξοδος δίσκου</value>
   </data>
-  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment&apos;s secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
-    <value>Για Docker, ρυθμίστε τα ίδια ρυθμίσεις με μεταβλητές περιβάλλοντος όπως MetricsExport__Enabled=true και MetricsExport__ConnectionString. Χρησιμοποιήστε τη μυστική ρύθμιση της εγκατάστασής σας για τον πραγματικό κωδικό πρόσβασης. Εσωτερικά ενός容εϋτήρα, το localhost αναφέρεται σε αυτόν τον контейνέϋρα· χρησιμοποιήστε ένα προσβάσιμο όνομα υπολογιστή ClickHouse.</value>
+  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment's secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
+    <value>Για το Docker, διαμορφώστε τις ίδιες ρυθμίσεις με μεταβλητές περιβάλλοντος όπως MetricsExport__Enabled=true και MetricsExport__ConnectionString. Χρησιμοποιήστε τη διαμόρφωση μυστικών της ανάπτυξής σας για τον πραγματικό κωδικό πρόσβασης. Μέσα σε ένα κοντέινερ, το localhost αναφέρεται στο ίδιο το κοντέινερ· χρησιμοποιήστε ένα προσβάσιμο όνομα κεντρικού υπολογιστή ClickHouse.</value>
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>Για έναν συνοπτικό πίνακα, ομαδοποιήστε κατά ClientId και εμφανίστε πρόσφατους μέσους όρους, μέγιστες τιμές και το max(ReceivedTime). Μην θεωρείτε ότι μια μετρική που επιλέχθηκε από εγγραφές με ίδιες χρονικές σημάνσεις παραλαβής αντιστοιχεί ακριβώς στο τελευταίο δείγμα.</value>
@@ -120,7 +119,7 @@
   <data name="Query ServerMetricsLatest for dashboards so retries do not inflate your results. HasSampleTime=1 means the agent supplied the source timestamp. Older agents use receipt time and mark HasSampleTime=0; samples in one report may share a timestamp, so their exact source timing and order are unavailable." xml:space="preserve">
     <value>Χρησιμοποιήστε το ServerMetricsLatest για τα dashboards, ώστε οι επαναλήψεις να μην αλλοιώνουν τα αποτελέσματά σας. Το HasSampleTime=1 σημαίνει ότι ο agent παρείχε τη χρονική σήμανση της πηγής. Οι παλαιότεροι agents χρησιμοποιούν τον χρόνο παραλαβής και ορίζουν το HasSampleTime=0· τα δείγματα μιας αναφοράς μπορεί να έχουν την ίδια χρονική σήμανση, επομένως δεν είναι διαθέσιμα ο ακριβής χρόνος και η σειρά των δειγμάτων στην πηγή.</value>
   </data>
-  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table&apos;s TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
+  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table's TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
     <value>Τα ακατέργαστα δείγματα ομαδοποιούνται κάθε πέντε λεπτά, αντί να μετατρέπονται σε μέσους όρους πενταλέπτου. Η αρχική διάρκεια διατήρησης είναι 30 ημέρες. Αν αλλάξετε αργότερα την τιμή RetentionDays, δεν τροποποιείται το TTL ενός υπάρχοντος πίνακα. Το buffer έχει περιορισμένη χωρητικότητα και διατηρείται στη μνήμη· αν γίνει επανεκκίνηση, χάνονται τα δείγματα που δεν έχουν ακόμη εγγραφεί.</value>
   </data>
   <data name="Samples" xml:space="preserve">
@@ -129,7 +128,7 @@
   <data name="Self Host" xml:space="preserve">
     <value>Αυτοξενία</value>
   </data>
-  <data name="Set Grafana&apos;s Query Timeout to 15 seconds. In the ClickHouse reader&apos;s settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
+  <data name="Set Grafana's Query Timeout to 15 seconds. In the ClickHouse reader's settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
     <value>Ορίστε το Query Timeout του Grafana στα 15 δευτερόλεπτα. Στο προφίλ ρυθμίσεων του χρήστη ανάγνωσης του ClickHouse, ορίστε readonly=1 και max_threads=2 και επιτρέψτε την αλλαγή του max_execution_time σε λειτουργία μόνο για ανάγνωση με το CHANGEABLE_IN_READONLY, όπως περιγράφεται στον επίσημο οδηγό ρυθμίσεων.</value>
   </data>
   <data name="Set the CPU unit to Percent (0-100). Keep the time and server filters when adapting the query to other panels. All removes the server restriction; individual selections use safely quoted ClientId values." xml:space="preserve">

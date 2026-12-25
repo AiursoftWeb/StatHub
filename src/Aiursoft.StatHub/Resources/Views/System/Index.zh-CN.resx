@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,7 +20,7 @@
       <data name=".NET Version" xml:space="preserve">
     <value>.NET 版本</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>应用程序服务器环境、进程及当前请求上下文的概览。</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
@@ -139,7 +138,7 @@
     <value>行数</value>
   </data>
   <data name="Scheme" xml:space="preserve">
-    <value>协议</value>
+    <value>协议方案</value>
   </data>
   <data name="Server &amp; Process Information" xml:space="preserve">
     <value>服务器与进程信息</value>

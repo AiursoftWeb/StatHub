@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>1. ClickHouse निर्यात सक्षम करें</value>
   </data>
   <data name="2. Check your first batch" xml:space="preserve">
-    <value>2. अपनी पहली बचत की जाँच करें</value>
+    <value>2. अपने पहले बैच की जाँच करें</value>
   </data>
   <data name="3. Connect Grafana to ClickHouse" xml:space="preserve">
     <value>3. Grafana को ClickHouse से जोड़ें</value>
@@ -66,7 +65,7 @@
   <data name="Disk I/O" xml:space="preserve">
     <value>डिस्क I/O</value>
   </data>
-  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment&apos;s secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
+  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment's secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
     <value>Docker के लिए, समान सेटिंग्स को पर्यावरण चर (environment variables) जैसे MetricsExport__Enabled=true और MetricsExport__ConnectionString के साथ कॉन्फ़िगर करें। वास्तविक पासवर्ड के लिए अपने डिप्लॉयमेंट की गुप्त कॉन्फ़िगरेशन का उपयोग करें। कंटेनर के अंदर, localhost उसी कंटेनर को संदर्भित करता है; एक पहुँच योग्य ClickHouse होस्टनेम का उपयोग करें।</value>
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
@@ -97,7 +96,7 @@
     <value>लोड</value>
   </data>
   <data name="Memory" xml:space="preserve">
-    <value>स्मृति</value>
+    <value>मेमोरी</value>
   </data>
   <data name="Merge this section into your StatHub appsettings.json, replace the host and credentials, then restart your StatHub instance:" xml:space="preserve">
     <value>इस अनुभाग को अपने StatHub appsettings.json में मर्ज करें, होस्ट और क्रेडेंशियल्स को बदलें, फिर अपने StatHub इंस्टेंस को पुनः आरंभ करें:</value>
@@ -120,7 +119,7 @@
   <data name="Query ServerMetricsLatest for dashboards so retries do not inflate your results. HasSampleTime=1 means the agent supplied the source timestamp. Older agents use receipt time and mark HasSampleTime=0; samples in one report may share a timestamp, so their exact source timing and order are unavailable." xml:space="preserve">
     <value>डैशबोर्ड के लिए ServerMetricsLatest का क्वेरी करें ताकि पुनः प्रयास (retries) आपके परिणामों को बढ़ा न दें। HasSampleTime=1 का अर्थ है कि एजेंट ने स्रोत टाइमस्टैम्प प्रदान किया है। पुराने एजेंट रसीद समय (receipt time) का उपयोग करते हैं और HasSampleTime=0 को चिह्नित करते हैं; एक रिपोर्ट में सैंपल्स एक ही टाइमस्टैम्प साझा कर सकते हैं, इसलिए उनके सटीक स्रोत समय और क्रम उपलब्ध नहीं होते हैं।</value>
   </data>
-  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table&apos;s TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
+  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table's TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
     <value>कच्चे नमूने पाँच मिनट में एक बार बैच किए जाते हैं, न कि पाँच मिनट के औसत में कम किए जाते हैं। प्रारंभिक रीटेंशन 30 दिन है। बाद में RetentionDays बदलने से किसी मौजूदा तालिका के TTL पर प्रभाव नहीं पड़ता। बफर सीमित होता है और मेमोरी में रखा जाता है; पुनः आरंभ करने से वे नमूने खो जाते हैं जिन्हें अभी तक लिखा नहीं गया है।</value>
   </data>
   <data name="Samples" xml:space="preserve">
@@ -129,7 +128,7 @@
   <data name="Self Host" xml:space="preserve">
     <value>सेल्फ होस्ट</value>
   </data>
-  <data name="Set Grafana&apos;s Query Timeout to 15 seconds. In the ClickHouse reader&apos;s settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
+  <data name="Set Grafana's Query Timeout to 15 seconds. In the ClickHouse reader's settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
     <value>Grafana का Query Timeout 15 सेकंड पर सेट करें। ClickHouse रीडर के सेटिंग्स प्रोफ़ाइल में, readonly=1 और max_threads=2 का उपयोग करें, और CHANGEABLE_IN_READONLY के साथ read-only मोड में max_execution_time को बदलने की अनुमति दें, जैसा कि आधिकारिक कन्फ़िगरेशन गाइड में वर्णित है।</value>
   </data>
   <data name="Set the CPU unit to Percent (0-100). Keep the time and server filters when adapting the query to other panels. All removes the server restriction; individual selections use safely quoted ClientId values." xml:space="preserve">

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -55,16 +54,16 @@
     <value>ดำเนินการ `dotnet run` เพื่อเรียกใช้แอป</value>
   </data>
   <data name="Execute `npm install` at `wwwroot` folder." xml:space="preserve">
-    <value>ดำเนินการ `npm install` ที่โฟลเดอร์ `wwwroot</value>
+    <value>ดำเนินการ `npm install` ที่โฟลเดอร์ `wwwroot`</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
-    <value>ก่อนอื่น ติดตั้ง Docker จากนั้นรันคำสั่งต่อไปนี้ในชells ของ Linux:</value>
+    <value>ก่อนอื่น ติดตั้ง Docker จากนั้นรันคำสั่งต่อไปนี้ในเชลล์ของ Linux:</value>
   </data>
   <data name="Image" xml:space="preserve">
     <value>ภาพ</value>
   </data>
   <data name="Live Demo" xml:space="preserve">
-    <value>ดемอสดีม</value>
+    <value>สาธิตการใช้งาน</value>
   </data>
   <data name="Node.js" xml:space="preserve">
     <value>Node.js</value>
@@ -126,7 +125,7 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>ไปที่ http://localhost:5000</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>เราสนใจความคิดเห็นของคุณ! คุณสามารถส่งข้อเสนอแนะหรือคำขอฟีเจอร์ผ่านระบบติดตามปัญหาได้</value>
   </data>
 

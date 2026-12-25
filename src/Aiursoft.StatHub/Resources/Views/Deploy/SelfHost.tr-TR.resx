@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -58,7 +57,7 @@
     <value>wwwroot klasöründe `npm install` komutunu çalıştırın.</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
-    <value>Öncelikle Docker&apos;ı yükleyin. Daha sonra aşağıdaki komutları bir Linux kabuğunda çalıştırın:</value>
+    <value>Öncelikle Docker'ı yükleyin. Daha sonra aşağıdaki komutları bir Linux kabuğunda çalıştırın:</value>
   </data>
   <data name="Image" xml:space="preserve">
     <value>Görüntü</value>
@@ -70,7 +69,7 @@
     <value>Node.js</value>
   </data>
   <data name="Open the `.sln` file." xml:space="preserve">
-    <value>.sln` dosyasını açın.</value>
+    <value>`.sln` dosyasını açın.</value>
   </data>
   <data name="Or with a custom port:" xml:space="preserve">
     <value>Veya özel bir port ile:</value>
@@ -97,13 +96,13 @@
     <value>Sorun Bildir</value>
   </data>
   <data name="Run in Docker" xml:space="preserve">
-    <value>Docker&apos;da Çalıştır</value>
+    <value>Docker'da Çalıştır</value>
   </data>
   <data name="Run in Ubuntu" xml:space="preserve">
-    <value>Ubuntu&apos;da Çalıştır</value>
+    <value>Ubuntu'da Çalıştır</value>
   </data>
   <data name="Run in Visual Studio" xml:space="preserve">
-    <value>Visual Studio&apos;da Çalıştır</value>
+    <value>Visual Studio'da Çalıştır</value>
   </data>
   <data name="Run Manually" xml:space="preserve">
     <value>El ile Çalıştır</value>
@@ -126,7 +125,7 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>http://localhost:5000 adresine git.</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Geribildirimlerinizle ilgileniyoruz! Öneri veya özellik isteği için sorun takipçisini kullanabilirsiniz.</value>
   </data>
 

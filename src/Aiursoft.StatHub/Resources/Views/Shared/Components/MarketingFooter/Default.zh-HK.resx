@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,10 +21,10 @@
     <value>Aiursoft</value>
   </data>
   <data name="Aiursoft Stathub - A simple server stat statistics system. It can collect server stats and display them in a simple way." xml:space="preserve">
-    <value>Aiursoft Stathub - 一個簡單嘅伺服器統計系統。佢可以收集伺服器數據並用簡單方式顯示出嚟。</value>
+    <value>Aiursoft StatHub - 簡潔的伺服器統計系統。它可以收集伺服器數據並以直觀的方式呈現。</value>
   </data>
   <data name="Aiursoft Template - A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
-    <value>Aiursoft Template - 一個現代化、功能豐富且高度可擴展嘅基礎，為您嘅下一個網頁應用程式奠定根基。</value>
+    <value>Aiursoft Template - 現代化、功能豐富且高度可擴展的基礎架構，為您的下一個網頁應用程式奠定根基。</value>
   </data>
   <data name="Build Dashboard" xml:space="preserve">
     <value>建立儀表板</value>
