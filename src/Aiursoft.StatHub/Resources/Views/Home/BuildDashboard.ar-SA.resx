@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -66,8 +65,8 @@
   <data name="Disk I/O" xml:space="preserve">
     <value>I/O القرص</value>
   </data>
-  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment&apos;s secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
-    <value>في حالة Docker، قم بإعداد نفس الإعدادات باستخدام متغيرات البيئة مثل MetricsExport__Enabled=true و MetricsExport__ConnectionString. استخدم إعدادات الأمان الخاصة بنشر نظامك للكلمة السريرية الفعلية. داخل الحاوية، يشير localhost إلى تلك الحاوية؛ استخدم اسم مضيف ClickHouse يمكن الوصول إليه.</value>
+  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment's secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
+    <value>بالنسبة لـ Docker، اضبط نفس الإعدادات عبر متغيرات البيئة مثل MetricsExport__Enabled=true وMetricsExport__ConnectionString. استخدم إعدادات الأسرار الخاصة بنشرك لكلمة المرور الفعلية. داخل الحاوية، يشير localhost إلى تلك الحاوية؛ استخدم اسم مضيف ClickHouse يمكن الوصول إليه.</value>
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
     <value>لإنشاء جدول نظرة عامة، اجمع النتائج حسب ClientId واعرض المتوسطات والقمم الحديثة وmax(ReceivedTime). تجنّب اعتبار مقياس مختار من بين طوابع زمنية متطابقة للاستلام هو العينة الأخيرة بدقة.</value>
@@ -109,7 +108,7 @@
     <value>الشبكة</value>
   </data>
   <data name="Network and disk fields are already rates in bytes per second; do not apply rate or derivative again. CPU core counts and disk capacity are not exported. Memory used share is not Linux MemAvailable." xml:space="preserve">
-    <value>حقلان الشبكة والقرص هما بالفعل معدّلات بالبايت في الثانية؛ لا تطبّق معدّلًا أو مشتقّة مرة أخرى. عدد أنوية وحدة المعالجة المركزية (CPU) وسعة القرص غير مُصدَّرين. نسبة الذاكرة المستخدمة ليست هي متغيّر MemAvailable في نظام Linux.</value>
+    <value>حقول الشبكة والقرص هي بالفعل معدّلات بالبايت في الثانية؛ لا تطبّق معدّلًا أو مشتقّة مرة أخرى. عدد أنوية وحدة المعالجة المركزية (CPU) وسعة القرص غير مُصدَّرين. نسبة الذاكرة المستخدمة ليست هي متغيّر MemAvailable في نظام Linux.</value>
   </data>
   <data name="Official ClickHouse data source guide" xml:space="preserve">
     <value>الدليل الرسمي لمصدر بيانات ClickHouse</value>
@@ -120,7 +119,7 @@
   <data name="Query ServerMetricsLatest for dashboards so retries do not inflate your results. HasSampleTime=1 means the agent supplied the source timestamp. Older agents use receipt time and mark HasSampleTime=0; samples in one report may share a timestamp, so their exact source timing and order are unavailable." xml:space="preserve">
     <value>استخدم ServerMetricsLatest في لوحات المعلومات كي لا تؤدي إعادة المحاولات إلى تضخيم النتائج. تعني HasSampleTime=1 أن الوكيل أرسل الطابع الزمني للمصدر. تستخدم الوكلاء الأقدم وقت الاستلام وتعيّن HasSampleTime=0؛ وقد تشترك العينات الواردة في التقرير نفسه في طابع زمني واحد، لذا لا تتوفر معلومات دقيقة عن توقيتها الأصلي وترتيبها.</value>
   </data>
-  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table&apos;s TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
+  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table's TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
     <value>تُجمَّع العينات الخام على دفعات كل خمس دقائق بدلاً من تقليلها إلى متوسطات لخمس دقائق. مدة الاحتفاظ الأولية هي 30 يوماً. تغيير RetentionDays لاحقاً لا يغيّر مدة انتهاء صلاحية (TTL) لجدول قائم. المخزن المؤقت محدود الحجم ويُحفظ في الذاكرة؛ أي إعادة تشغيل ستفقد العينات التي لم تكتب بعد.</value>
   </data>
   <data name="Samples" xml:space="preserve">
@@ -129,7 +128,7 @@
   <data name="Self Host" xml:space="preserve">
     <value>الاستضافة الذاتية</value>
   </data>
-  <data name="Set Grafana&apos;s Query Timeout to 15 seconds. In the ClickHouse reader&apos;s settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
+  <data name="Set Grafana's Query Timeout to 15 seconds. In the ClickHouse reader's settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
     <value>اضبط مهلة الاستعلام في Grafana على 15 ثانية. في ملف إعدادات قارئ ClickHouse، استخدم readonly=1 وmax_threads=2، واسمح بتغيير max_execution_time في وضع القراءة فقط باستخدام CHANGEABLE_IN_READONLY، كما هو موضح في دليل الإعداد الرسمي.</value>
   </data>
   <data name="Set the CPU unit to Percent (0-100). Keep the time and server filters when adapting the query to other panels. All removes the server restriction; individual selections use safely quoted ClientId values." xml:space="preserve">

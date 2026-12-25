@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,7 +30,7 @@
     <value>這個指令碼有什麼作用？</value>
   </data>
   <data name="Latest agent version" xml:space="preserve">
-    <value>最新终端程式版本</value>
+    <value>最新代理程式版本</value>
   </data>
   <data name="Add a new server to monitor -" xml:space="preserve">
     <value>新增要監控的伺服器 -</value>
@@ -40,16 +39,16 @@
     <value>目前伺服器 SDK</value>
   </data>
   <data name="Run the following command on your Linux machine to install the agent and register it as a service. This will automatically connect it to this server." xml:space="preserve">
-    <value>請在您的 Linux 機器上執行以下指令以安裝终端程式並將其註冊為服務。這將自動使其連線到此伺服器。</value>
+    <value>請在您的 Linux 機器上執行以下指令以安裝代理程式並將其註冊為服務。這將自動使其連線到此伺服器。</value>
   </data>
   <data name="Configures the agent to report to:" xml:space="preserve">
-    <value>設定终端程式回報至：</value>
+    <value>設定代理程式回報至：</value>
   </data>
   <data name="Sets up a &lt;code&gt;systemd&lt;/code&gt; service to run the agent." xml:space="preserve">
-    <value>設定一個 &lt;code&gt;systemd&lt;/code&gt; 服務來執行终端程式。</value>
+    <value>設定一個 &lt;code&gt;systemd&lt;/code&gt; 服務來執行代理程式。</value>
   </data>
   <data name="Downloads the latest &lt;code&gt;Aiursoft.StatHub.Client&lt;/code&gt; agent." xml:space="preserve">
-    <value>下載最新的 &lt;code&gt;Aiursoft.StatHub.Client&lt;/code&gt; 终端程式。</value>
+    <value>下載最新的 &lt;code&gt;Aiursoft.StatHub.Client&lt;/code&gt; 代理程式。</value>
   </data>
 
 </root>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,16 +18,16 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
-    <value>內建嘅角色存取控制（RBAC）系統，用於精細嘅權限管理。</value>
+    <value>內建的角色存取控制（RBAC）系統，用於精細的權限管理。</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
-    <value>一個完整嘅用戶驗證同檔案管理解決方案，開箱即用。</value>
+    <value>完整的用戶驗證與個人檔案管理解決方案，開箱即用。</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
-    <value>完全響應式佈局，喺桌面同流動裝置上都睇落好靚。</value>
+    <value>完全響應式佈局，在桌面及流動裝置上均呈現極佳效果。</value>
   </data>
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
-    <value>一個現代化、功能豐富且高度可擴展嘅基礎，為您嘅下一個網頁應用程式提供強大支援。</value>
+    <value>現代化、功能豐富且高度可擴展的基礎架構，為您的下一個網頁應用程式提供強大支援。</value>
   </data>
   <data name="A simple, real-time server monitoring system designed for local deployment." xml:space="preserve">
     <value>一個簡單、即時的伺服器監控系統，專為本地部署而設計。</value>
@@ -39,8 +38,8 @@
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>使用 Aiursoft 模板成就更多</value>
   </data>
-  <data name="Aiursoft Template is our definitive choice for enterprise projects! It&apos;s built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
-    <value>Aiursoft Template 係我哋企業項目嘅不二之選！佢專為開發者打造，輕量之餘功能強大。我哋可以跳過所有驗證同用戶管理嘅樣板代碼。</value>
+  <data name="Aiursoft Template is our definitive choice for enterprise projects! It's built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
+    <value>Aiursoft Template 是我們企業項目的不二之選！它專為開發者打造，輕量且功能強大，讓我們省去所有驗證與用戶管理的樣板代碼。</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依賴項都會自動註冊，並可隨時透過構造函數注入使用。</value>
@@ -55,7 +54,7 @@
     <value>自動依賴注入</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
-    <value>自動化、人工智能驅動嘅翻譯，支援 28 種語言，助您拓展全球市場。</value>
+    <value>自動化、人工智能驅動的翻譯，支援 28 種語言，助您拓展全球市場。</value>
   </data>
   <data name="Build Dashboard" xml:space="preserve">
     <value>建立儀表板</value>
@@ -123,7 +122,7 @@
   <data name="Frequently asked questions" xml:space="preserve">
     <value>常見問題</value>
   </data>
-  <data name="Get up-to-the-second updates on your server&apos;s CPU, memory, disk, and network usage." xml:space="preserve">
+  <data name="Get up-to-the-second updates on your server's CPU, memory, disk, and network usage." xml:space="preserve">
     <value>即時獲取伺服器 CPU、記憶體、磁碟及網絡使用情況的最新更新。</value>
   </data>
   <data name="Go to dashboard" xml:space="preserve">
@@ -133,10 +132,10 @@
     <value>你好世界！</value>
   </data>
   <data name="Here are some of the answers you might be looking for." xml:space="preserve">
-    <value>以下係一啲你可能想搵嘅答案。</value>
+    <value>以下是您可能正在尋找的常見解答。</value>
   </data>
-  <data name="Here&apos;s what developers from our community have to say." xml:space="preserve">
-    <value>等我哋社群嘅開發者同你分享下。</value>
+  <data name="Here's what developers from our community have to say." xml:space="preserve">
+    <value>看看我們社群的開發者如何評價。</value>
   </data>
   <data name="How can I get support?" xml:space="preserve">
     <value>我如何獲得支援？</value>
@@ -145,7 +144,7 @@
     <value>我如何部署我的應用程式？</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
-    <value>包含豐富嘅文檔同實用例子，讓你快速上手。</value>
+    <value>包含豐富的文件與實用範例，讓您快速上手。</value>
   </data>
   <data name="Instant Alerts" xml:space="preserve">
     <value>即時警報</value>
@@ -154,13 +153,13 @@
     <value>整合式檔案管理</value>
   </data>
   <data name="Is it free to use Aiursoft Template?" xml:space="preserve">
-    <value>使用 Aiursoft Template 係咪免費㗎？</value>
+    <value>使用 Aiursoft Template 是免費的嗎？</value>
   </data>
   <data name="Join Discussions" xml:space="preserve">
     <value>參與討論</value>
   </data>
   <data name="Join our community and start building today!" xml:space="preserve">
-    <value>加入我哋嘅社群，立即開始構建！</value>
+    <value>加入我們的社群，立即開始建構！</value>
   </data>
   <data name="Join our community and start monitoring today!" xml:space="preserve">
     <value>立即加入我們的社群，開始監控服務！</value>
@@ -180,7 +179,7 @@
   <data name="Live Demo" xml:space="preserve">
     <value>即時演示</value>
   </data>
-  <data name="Low-overhead agents collect metrics without impacting your server&apos;s performance." xml:space="preserve">
+  <data name="Low-overhead agents collect metrics without impacting your server's performance." xml:space="preserve">
     <value>低開銷代理程式收集指標，不會影響您的伺服器性能。</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
@@ -252,19 +251,19 @@
   <data name="Simplicity by Design" xml:space="preserve">
     <value>簡約設計</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
-    <value>智能深色模式，會自動適應使用者嘅系統設定。</value>
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+    <value>智能深色模式，會自動適應使用者的系統設定。</value>
   </data>
   <data name="Source code on GitHub" xml:space="preserve">
     <value>GitHub 上的原始碼</value>
   </data>
   <data name="StatHub is a simple server stat statistics system. It can collect server stats and display them in a simple way." xml:space="preserve">
-    <value>StatHub 係一個簡單嘅伺服器狀態統計系統。佢可以收集伺服器數據，並用簡單嘅方式顯示出嚟。</value>
+    <value>StatHub 是一個簡潔的伺服器狀態統計系統。它可以收集伺服器數據，並以直觀的方式呈現。</value>
   </data>
   <data name="Technical Lead" xml:space="preserve">
     <value>技術主管</value>
   </data>
-  <data name="The essential tool for monitoring your servers&apos; health and performance." xml:space="preserve">
+  <data name="The essential tool for monitoring your servers' health and performance." xml:space="preserve">
     <value>監控伺服器健康狀況及性能的必備工具。</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
@@ -286,7 +285,7 @@
     <value>用法</value>
   </data>
   <data name="Use it as a foundation for your SaaS, a backend for your mobile app, a corporate website, or a personal blog. The possibilities are endless." xml:space="preserve">
-    <value>你可以將佢作為你 SaaS 嘅基礎、流動應用嘅後端、公司網站，或者個人網誌。可能性係無窮無盡嘅。</value>
+    <value>您可將它作為 SaaS 的基礎、流動應用程式的後端、公司網站或個人網誌，可能性無窮無盡。</value>
   </data>
   <data name="View Servers Stat" xml:space="preserve">
     <value>查看伺服器狀態</value>
@@ -301,25 +300,25 @@
     <value>歡迎</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
-    <value>我需要準備啲咩先可以開始？</value>
+    <value>開始使用需要準備什麼？</value>
   </data>
   <data name="What our developers say" xml:space="preserve">
-    <value>我哋嘅開發者點樣講</value>
+    <value>開發者評價</value>
   </data>
   <data name="Why Choose StatHub?" xml:space="preserve">
-    <value>點解要選擇 StatHub？</value>
+    <value>為何選擇 StatHub？</value>
   </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>點解要用 Aiursoft 模板？</value>
   </data>
   <data name="Yes, Aiursoft Template is completely free and open-source under the MIT License. You can use it for personal and commercial projects without any cost." xml:space="preserve">
-    <value>係嘅，Aiursoft Template 係完全免費同開源嘅，採用 MIT 許可證。你可以用喺個人同商業項目度，唔使畀任何費用。</value>
+    <value>是的，Aiursoft Template 完全免費且採用 MIT 授權開源。您可以免費將其用於個人及商業項目。</value>
   </data>
   <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
     <value>你可以透過 GitHub Discussions 獲得社群支援。請瀏覽我們的</value>
   </data>
-  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
-    <value>你需要安裝 .NET 10 SDK、npm 同你鍾意嘅 IDE，例如 Visual Studio 或者 JetBrains Rider。完整嘅設定指南可以喺我哋嘅說明文件度搵到。</value>
+  <data name="You'll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+    <value>您需要安裝 .NET 10 SDK、npm 以及您偏好的 IDE（例如 Visual Studio 或 JetBrains Rider）。完整的設定指南可於說明文件中查閱。</value>
   </data>
   <data name="Your Server Status" xml:space="preserve">
     <value>您的伺服器狀態</value>

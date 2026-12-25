@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>プロフィールを変更</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
-    <value>危険地带</value>
+    <value>危険区域</value>
   </data>
   <data name="Delete your account" xml:space="preserve">
     <value>アカウントを削除する</value>
@@ -54,10 +53,10 @@
   <data name="Success!" xml:space="preserve">
     <value>成功しました！</value>
   </data>
-  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
+  <data name="You can't change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
     <value>ローカル認証が無効になっているため、パスワードを変更できません。プロファイルの編集は、</value>
   </data>
-  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
+  <data name="You can't change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
     <value>ローカル認証が無効になっているため、パスワードを変更できません。認証プロバイダーからプロフィールを編集してください。</value>
   </data>
   <data name="auth provider" xml:space="preserve">

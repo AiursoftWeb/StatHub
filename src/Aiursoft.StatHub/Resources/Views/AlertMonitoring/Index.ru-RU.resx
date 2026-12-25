@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,10 +17,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A green sample resets every timer. It also mitigates this server&apos;s incidents when automatic mitigation on green is enabled, even if green appears only briefly." xml:space="preserve">
+      <data name="A green sample resets every timer. It also mitigates this server's incidents when automatic mitigation on green is enabled, even if green appears only briefly." xml:space="preserve">
     <value>Зелёное значение сбрасывает все таймеры. Если включено автоматическое устранение при зелёном статусе, оно также устраняет инциденты на этом сервере, даже если зелёный статус появляется лишь на мгновение.</value>
   </data>
-  <data name="A green sample resets every timer. It also resolves this server&apos;s incidents when automatic resolution on green is enabled, even if green appears only briefly." xml:space="preserve">
+  <data name="A green sample resets every timer. It also resolves this server's incidents when automatic resolution on green is enabled, even if green appears only briefly." xml:space="preserve">
     <value>Зелёный сигнал сбрасывает все таймеры. Он также закрывает инциденты этого сервера, если включено автоматическое закрытие при зелёном сигнале, даже если зелёный сигнал появляется лишь на мгновение.</value>
   </data>
   <data name="A yellow-or-worse rule set to 35 minutes would trigger. A red-or-worse rule set to 35 minutes would not. The rules you save determine the alert severity." xml:space="preserve">
@@ -193,7 +192,7 @@
     <value>Жёлтый или хуже</value>
   </data>
   <data name="Yellow: CPU idle at most 15% and CPU PSI at least 20%, memory PSI at least 5%, I/O PSI at least 10%, or disk usage at least 80%." xml:space="preserve">
-    <value>Жёлтый: загрузка ЦП не выше 15% и PSI ЦП не ниже 20%, PSI памяти не ниже 5%, PSI ввода-вывода не ниже 10% или использование диска не ниже 80%.</value>
+    <value>Жёлтый: простой ЦП не более 15% и PSI ЦП не менее 20%, PSI памяти не менее 5%, PSI ввода-вывода не менее 10% или использование диска не менее 80%.</value>
   </data>
   <data name="Zero minutes means immediately. The most severe matching rule wins. See the guide for how severity thresholds accumulate." xml:space="preserve">
     <value>Нулевое количество минут означает немедленное срабатывание. Если подходят несколько правил, применяется правило с наивысшей серьёзностью. В руководстве описано, как суммируются пороговые значения серьёзности.</value>

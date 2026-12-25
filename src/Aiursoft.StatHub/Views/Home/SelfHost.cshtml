@@ -5,7 +5,7 @@
 <div class="container py-5">
     <div class="row mb-4">
         <div class="col-auto">
-            <h3><strong>@Localizer["Deploy"]</strong> @Localizer["Anywhere"]</h3>
+            <h3>@Localizer["Deploy Anywhere"]</h3>
         </div>
 
         <div class="col-auto ms-auto text-end mt-n1">
@@ -85,7 +85,7 @@
                     </div>
 
                     <p class="text-muted small">@Localizer["That will start a web server at http://localhost:5000 and you can test the app."]</p>
-                    <p class="text-muted small">@Localizer["The default username is:"] <code>admin</code>, @Localizer["and the default password is:"] <code>admin123</code>.</p>
+                    <p class="text-muted small">@Html.Raw(string.Format(Localizer["The default username is: {0}, and the default password is: {1}."].Value, "<code>admin</code>", "<code>admin123</code>"))</p>
 
                     <h6 class="mt-4">@Localizer["Container Context"]</h6>
                     <div class="table-responsive">

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,14 +20,14 @@
       <data name=".NET Version" xml:space="preserve">
     <value>Version .NET</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
-    <value>Aperçu de l&apos;environnement serveur, du processus et du contexte de requête actuel de l&apos;application.</value>
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
+    <value>Aperçu de l'environnement serveur, du processus et du contexte de requête actuel de l'application.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
     <value>Appliqué / Défini</value>
   </data>
   <data name="Are you sure you want to restart the application? This action is irreversible and will terminate all active connections." xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir redémarrer l&apos;application ? Cette action est irréversible et interrompra toutes les connexions actives.</value>
+    <value>Êtes-vous sûr de vouloir redémarrer l'application ? Cette action est irréversible et interrompra toutes les connexions actives.</value>
   </data>
   <data name="CPU Architecture" xml:space="preserve">
     <value>Architecture du processeur</value>
@@ -40,7 +39,7 @@
     <value>Annuler</value>
   </data>
   <data name="Confirm Application Restart" xml:space="preserve">
-    <value>Confirmer le redémarrage de l&apos;application</value>
+    <value>Confirmer le redémarrage de l'application</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Créée</value>
@@ -52,7 +51,7 @@
     <value>Migrations de base de données</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
-    <value>Nombre de tables de la base de données</value>
+    <value>Nombre de lignes par table</value>
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Répertoire</value>
@@ -130,7 +129,7 @@
     <value>Demander un redémarrage</value>
   </data>
   <data name="Restart Application" xml:space="preserve">
-    <value>Redémarrer l&apos;application</value>
+    <value>Redémarrer l'application</value>
   </data>
   <data name="Restarting..." xml:space="preserve">
     <value>Redémarrage en cours...</value>
@@ -160,7 +159,7 @@
     <value>Table</value>
   </data>
   <data name="This will gracefully shut down the application. A process manager is expected to restart it." xml:space="preserve">
-    <value>Cela arrêtera l&apos;application de manière gracieuse. Un gestionnaire de processus est censé la redémarrer.</value>
+    <value>Cela arrêtera proprement l'application. Un gestionnaire de processus devrait la redémarrer.</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
     <value>Nombre de threads</value>
@@ -169,7 +168,7 @@
     <value>Temps de fonctionnement</value>
   </data>
   <data name="User Name" xml:space="preserve">
-    <value>Nom d&apos;utilisateur</value>
+    <value>Nom d'utilisateur</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Valeur</value>

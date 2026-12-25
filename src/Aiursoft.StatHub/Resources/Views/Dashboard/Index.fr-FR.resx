@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,10 +21,10 @@
     <value>(15 min, agents en ligne)</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
-    <value>Un système intégré de contrôle d&apos;accès basé sur les rôles (RBAC) pour une gestion fine des permissions.</value>
+    <value>Un système intégré de contrôle d'accès basé sur les rôles (RBAC) pour une gestion fine des permissions.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
-    <value>Une solution complète pour l&apos;authentification des utilisateurs et la gestion des profils, prête à l&apos;emploi.</value>
+    <value>Une solution complète pour l'authentification des utilisateurs et la gestion des profils, prête à l'emploi.</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
     <value>Une mise en page entièrement réactive qui offre un rendu optimal sur les ordinateurs de bureau comme sur les appareils mobiles.</value>
@@ -40,7 +39,7 @@
     <value>Abandonner</value>
   </data>
   <data name="Abandoning is not deletion. If this agent persists in submitting, it will appear again soon. Please use systemd command to stop the agent." xml:space="preserve">
-    <value>Abandonner n&apos;est pas supprimer. Si cet agent continue à envoyer des données, il réapparaîtra bientôt. Veuillez utiliser la commande systemd pour arrêter l&apos;agent.</value>
+    <value>Abandonner n'est pas supprimer. Si cet agent continue à envoyer des données, il réapparaîtra bientôt. Veuillez utiliser la commande systemd pour arrêter l'agent.</value>
   </data>
   <data name="Add a server" xml:space="preserve">
     <value>Ajouter un serveur</value>
@@ -55,7 +54,7 @@
     <value>Agents avec alertes</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
-    <value>Toutes les dépendances sont automatiquement enregistrées et toujours disponibles via l&apos;injection de constructeur.</value>
+    <value>Toutes les dépendances sont automatiquement enregistrées et toujours disponibles via l'injection de constructeur.</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Mode Sombre Automatique</value>
@@ -88,13 +87,13 @@
     <value>Collecte des données</value>
   </data>
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
-    <value>Bénéficie d&apos;une prise en charge complète de Docker pour des déploiements simplifiés, cohérents et fiables.</value>
+    <value>Bénéficie d'une prise en charge complète de Docker pour des déploiements simplifiés, cohérents et fiables.</value>
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Documentation complète</value>
   </data>
   <data name="Containers" xml:space="preserve">
-    <value>Containers</value>
+    <value>Conteneurs</value>
   </data>
   <data name="Critical or Warning" xml:space="preserve">
     <value>Critique ou Avertissement</value>
@@ -121,7 +120,7 @@
     <value>Écriture disque</value>
   </data>
   <data name="Disk Written" xml:space="preserve">
-    <value>Disque écrit</value>
+    <value>Écriture disque</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Conteneurisé pour le déploiement</value>
@@ -220,19 +219,19 @@
     <value>Clés SSH</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
-    <value>Intégration transparente avec n&apos;importe quel fournisseur OpenID Connect, avec synchronisation automatique des rôles.</value>
+    <value>Intégration transparente avec n'importe quel fournisseur OpenID Connect, avec synchronisation automatique des rôles.</value>
   </data>
   <data name="Servers" xml:space="preserve">
     <value>Serveurs</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
-    <value>Mode sombre intelligent qui s&apos;adapte automatiquement aux paramètres système de l&apos;utilisateur.</value>
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+    <value>Mode sombre intelligent qui s'adapte automatiquement aux paramètres système de l'utilisateur.</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Statut</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
-    <value>La barre de navigation s&apos;ajuste automatiquement en fonction des rôles et des autorisations de l&apos;utilisateur.</value>
+    <value>La barre de navigation s'ajuste automatiquement en fonction des rôles et des autorisations de l'utilisateur.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Ceci est un projet modèle, où nous commençons le voyage...</value>

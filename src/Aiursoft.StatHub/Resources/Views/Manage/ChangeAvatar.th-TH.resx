@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>เพื่อผลลัพธ์ที่ดีที่สุด โปรดใช้ภาพสี่เหลี่ยมจัตุรัสในรูปแบบ .jpg หรือ .png</value>
   </data>
   <data name="For best results, use a square image in .jpg, .jpeg, or .png format." xml:space="preserve">
-    <value>เพื่อผลลัพธ์ที่ดีที่สุด请使用方形图片，格式为 .jpg、.jpeg 或 .png。</value>
+    <value>เพื่อผลลัพธ์ที่ดีที่สุด โปรดใช้รูปภาพสี่เหลี่ยมในรูปแบบ .jpg, .jpeg หรือ .png</value>
   </data>
   <data name="New avatar file" xml:space="preserve">
     <value>ไฟล์อวาตาร์ใหม่</value>

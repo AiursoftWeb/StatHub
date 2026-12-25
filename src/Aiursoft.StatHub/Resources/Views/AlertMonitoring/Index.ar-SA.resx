@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A green sample resets every timer. It also mitigates this server&apos;s incidents when automatic mitigation on green is enabled, even if green appears only briefly." xml:space="preserve">
+      <data name="A green sample resets every timer. It also mitigates this server's incidents when automatic mitigation on green is enabled, even if green appears only briefly." xml:space="preserve">
     <value>تؤدي عيّنة خضراء إلى إعادة ضبط جميع المؤقتات. كما تخفف من حدة الحوادث الخاصة بهذا الخادم عند تفعيل التخفيف التلقائي عند ظهور اللون الأخضر، حتى لو ظهر اللون الأخضر لفترة وجيزة فقط.</value>
   </data>
   <data name="A yellow-or-worse rule set to 35 minutes would trigger. A red-or-worse rule set to 35 minutes would not. The rules you save determine the alert severity." xml:space="preserve">
@@ -139,7 +138,7 @@
     <value>أحمر أو أسوأ</value>
   </data>
   <data name="Red: CPU idle at most 5% and CPU PSI at least 50%, memory PSI at least 20%, I/O PSI at least 30%, or disk usage at least 92%." xml:space="preserve">
-    <value>أحمر: ألا يتجاوز خمول وحدة المعالجة المركزية 5%، وأن يبلغ ضغط وحدة المعالجة المركزية (PSI) 50% على الأقل، وضغط الذاكرة 20% على الأقل، وضغط الإدخال/الإخراج 30% على الأقل، أو أن يبلغ استخدام القرص 92% على الأقل.</value>
+    <value>أحمر: خمول المعالج 5% على الأكثر وضغط المعالج (PSI) 50% على الأقل، أو ضغط الذاكرة 20% على الأقل، أو ضغط الإدخال/الإخراج 30% على الأقل، أو استخدام القرص 92% على الأقل.</value>
   </data>
   <data name="Rules measure how long a server stays at or above a health threshold. Each threshold has its own timer." xml:space="preserve">
     <value>تقيس القواعد المدة التي يظل فيها الخادم عند عتبة الصحة أو أعلى منها. ولكل عتبة مؤقّت خاص بها.</value>

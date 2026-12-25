@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -118,7 +117,7 @@
     <value>ClickHouse 連接已在設定中停用。你可以先儲存伺服器選擇；要匯出還需要 MetricsExport:Enabled 及有效的連接字串。</value>
   </data>
   <data name="Turn off all servers to export only servers explicitly marked Include. With no inclusions, nothing is exported." xml:space="preserve">
-    <value>關閉所有伺服器，只匯出明確標記為「Include」的伺服器。若沒有任何包含項目，則不會匯出任何內容。</value>
+    <value>關閉所有伺服器，僅匯出明確標記為「包括」的伺服器。若沒有任何包含項目，則不會匯出任何內容。</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>未知</value>

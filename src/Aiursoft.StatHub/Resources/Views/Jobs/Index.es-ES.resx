@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -49,7 +48,7 @@
     <value>Supervisar y gestionar las colas de trabajos en segundo plano y su estado de ejecución.</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
-    <value>Supervise y gestiona las colas de trabajos en segundo plano. Ejecuta manualmente cualquier trabajo registrado o deja que el programador lo ejecute automáticamente.</value>
+    <value>Supervisa y gestiona las colas de trabajos en segundo plano. Ejecuta cualquier trabajo registrado manualmente o deja que el programador lo ejecute automáticamente.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>Nunca ejecutado</value>

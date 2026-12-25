@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,10 +27,10 @@
     <value>存取時間</value>
   </data>
   <data name="Agent Information" xml:space="preserve">
-    <value>终端程式資訊</value>
+    <value>代理程式資訊</value>
   </data>
   <data name="Agent Version" xml:space="preserve">
-    <value>终端程式版本</value>
+    <value>代理程式版本</value>
   </data>
   <data name="Back to Dashboard" xml:space="preserve">
     <value>返回儀表板</value>

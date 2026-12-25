@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="All servers" xml:space="preserve">
-    <value>सर्वर</value>
+    <value>सभी सर्वर</value>
   </data>
   <data name="An excluded server is not exported, even when all servers are selected or both boxes are checked." xml:space="preserve">
     <value>बहिष्कृत सर्वर निर्यात नहीं किया जाता, भले ही सभी सर्वर चुने गए हों या दोनों बॉक्स पर निशान लगा हो।</value>
@@ -49,13 +48,13 @@
     <value>सर्वर को बाहर करें</value>
   </data>
   <data name="Excluded servers always take precedence. When all servers are exported, individual inclusions are unnecessary." xml:space="preserve">
-    <value>व्यविलोकित सर्वर हमेशा प्राथमिकता प्राप्त करते हैं। जब सभी सर्वर निर्यात किए जाते हैं, तो व्यक्तिगत समावेश आवश्यक नहीं होते।</value>
+    <value>बहिष्कृत सर्वर को हमेशा प्राथमिकता दी जाती है। जब सभी सर्वर निर्यात किए जाते हैं, तो व्यक्तिगत समावेश की आवश्यकता नहीं होती।</value>
   </data>
   <data name="Export all servers, including newly connected servers" xml:space="preserve">
     <value>सभी सर्वर निर्यात करें, जिसमें नई जोड़े गए सर्वर भी शामिल हैं</value>
   </data>
   <data name="Export policy" xml:space="preserve">
-    <value>निर्याण नीति</value>
+    <value>निर्यात नीति</value>
   </data>
   <data name="Green" xml:space="preserve">
     <value>हरा</value>
@@ -82,7 +81,7 @@
     <value>रीस्टार्ट के बाद से कोई रिपोर्ट नहीं</value>
   </data>
   <data name="No server is exported. Your include and exclude selections remain saved for when you enable the policy again." xml:space="preserve">
-    <value>कोई सर्वर निर्यातित नहीं होता है। आपके शामिल और विलुक्त चयन उस समय के लिए सुरक्षित रहते हैं जब आप नीति को फिर से सक्षम करते हैं।</value>
+    <value>कोई भी सर्वर निर्यात नहीं किया जाता। जब आप नीति को पुनः सक्षम करेंगे, तो आपके शामिल और बहिष्कृत चयन सहेजे रहेंगे।</value>
   </data>
   <data name="Policies and selections survive a restart. Servers without a new report remain listed by ClientId when they have a saved selection. Raw samples are still exported in five-minute batches, and live monitoring and AlertCenter rules are unchanged." xml:space="preserve">
     <value>नीतियाँ और चयन पुनः आरंभ के बाद भी सुरक्षित रहते हैं। नए रिपोर्ट के बिना वाले सर्वर, यदि उनका सहेजा गया चयन है, तो ClientId द्वारा सूचीबद्ध रहते हैं। कच्चे नमूने अभी भी पांच मिनट के ब्याच में निर्यात किए जाते हैं, और लाइव मॉनिटरिंग और AlertCenter नियम अपरिवर्तित रहते हैं।</value>
@@ -109,7 +108,7 @@
     <value>सर्वर चयन</value>
   </data>
   <data name="Server selection follows the same include and exclude rules as AlertCenter monitoring, with an independent policy." xml:space="preserve">
-    <value>सर्वर चयन AlertCenter निगरानी के समान समावेश और विलोक्ति नियमों का पालन करता है, जिसमें एक स्वतंत्र नीति होती है।</value>
+    <value>सर्वर चयन AlertCenter निगरानी के समान शामिल और बहिष्करण नियमों का पालन करता है, एक स्वतंत्र नीति के साथ।</value>
   </data>
   <data name="State" xml:space="preserve">
     <value>स्थिति</value>

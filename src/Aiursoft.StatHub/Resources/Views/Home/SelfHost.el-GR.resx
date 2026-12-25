@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name=".NET 10 SDK" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".NET 10 SDK" xml:space="preserve">
     <value>.NET 10 SDK</value>
   </data>
   <data name="About StatHub" xml:space="preserve">
@@ -40,7 +39,7 @@
     <value>Διαδρομή ρυθμίσεων</value>
   </data>
   <data name="Container Context" xml:space="preserve">
-    <value>Περιβάλλον δοχείου</value>
+    <value>Περιβάλλον κοντέινερ</value>
   </data>
   <data name="Contribute" xml:space="preserve">
     <value>Συνεισφορά</value>
@@ -64,7 +63,7 @@
     <value>Εξαγάγετε τις ακατέργαστες μετρήσεις του διακομιστή στο ClickHouse σε παρτίδες των πέντε λεπτών και εξερευνήστε το ιστορικό σας στο Grafana.</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
-    <value>Πρώτα, εγκαταστήστε το Docker. Στη συνέχεια, εκτελέστε τις ακόλουθες εντολές σε μια συνοδεία Linux.</value>
+    <value>Πρώτα εγκαταστήστε το Docker. Στη συνέχεια εκτελέστε τις παρακάτω εντολές σε ένα κέλυφος (shell) Linux:</value>
   </data>
   <data name="Image" xml:space="preserve">
     <value>Εικόνα</value>
@@ -79,7 +78,7 @@
     <value>Άνοιξε το αρχείο `.sln`.</value>
   </data>
   <data name="Or with a custom port:" xml:space="preserve">
-    <value>Ή με έναν προσαρμοσμένο θύρα:</value>
+    <value>Ή με μια προσαρμοσμένη θύρα:</value>
   </data>
   <data name="Ports" xml:space="preserve">
     <value>Θύρες</value>
@@ -127,7 +126,7 @@
     <value>Το προεπιλεγμένο όνομα χρήστη είναι:</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
-    <value>Ο επόμενος σκριπτής θα εγκαταστήσει/ενημερώσει αυτή την εφαρμογή στον δικό σας διακομιστή Ubuntu. Υποστηρίζει το Ubuntu 25.04.</value>
+    <value>Το ακόλουθο σενάριο (script) θα εγκαταστήσει/ενημερώσει αυτήν την εφαρμογή στον διακομιστή Ubuntu σας. Υποστηρίζει Ubuntu 25.04.</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Τιμή</value>
@@ -135,11 +134,16 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>Επισκεφθείτε το http://localhost:5000.</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Είμαστε ενδιαφερόμενοι για την άποψή σας! Μπορείτε να υποβάλετε μια πρόταση ή αίτημα για νέα χαρακτηριστικά μέσω του συστήματος εντοπισμού προβλημάτων.</value>
   </data>
   <data name="and the default password is:" xml:space="preserve">
     <value>και ο προεπιλεγμένος κωδικός πρόσβασης είναι:</value>
   </data>
-
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Ανάπτυξη παντού</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Το προεπιλεγμένο όνομα χρήστη είναι: {0} και ο προεπιλεγμένος κωδικός πρόσβασης είναι: {1}.</value>
+  </data>
 </root>

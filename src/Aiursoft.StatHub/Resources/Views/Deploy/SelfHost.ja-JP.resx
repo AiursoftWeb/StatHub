@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -52,10 +51,10 @@
     <value>開発 &amp; 手動実行</value>
   </data>
   <data name="Execute `dotnet run` to run the app." xml:space="preserve">
-    <value>dotnet run` を実行してアプリを起動します。</value>
+    <value>`dotnet run` を実行してアプリを起動します。</value>
   </data>
   <data name="Execute `npm install` at `wwwroot` folder." xml:space="preserve">
-    <value>wwwroot` フォルダで `npm install` を実行してください。</value>
+    <value>`wwwroot` フォルダーで `npm install` を実行してください。</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
     <value>まず Docker をインストールしてください。その後、次のコマンドを Linux シェルで実行してください。</value>
@@ -70,7 +69,7 @@
     <value>Node.js</value>
   </data>
   <data name="Open the `.sln` file." xml:space="preserve">
-    <value>.sln` ファイルを開いてください。</value>
+    <value>`.sln` ファイルを開いてください。</value>
   </data>
   <data name="Or with a custom port:" xml:space="preserve">
     <value>またはカスタムポートを使用する場合:</value>
@@ -126,7 +125,7 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>http://localhost:5000 にアクセスしてください。</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>ご意見・ご感想をいただけますと幸いです！ご提案や機能要望は、イシュー追跡ツールから提出できます。</value>
   </data>
 
