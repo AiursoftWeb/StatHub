@@ -177,7 +177,7 @@
     <value>Rôles</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>Hébergement auto</value>
+    <value>Auto-hébergement</value>
   </data>
   <data name="Self host a new server" xml:space="preserve">
     <value>Héberger un nouveau serveur localement</value>

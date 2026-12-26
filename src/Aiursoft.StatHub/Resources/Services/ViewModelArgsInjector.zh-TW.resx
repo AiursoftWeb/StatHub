@@ -177,10 +177,10 @@
     <value>角色</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>自行主機</value>
+    <value>自架設</value>
   </data>
   <data name="Self host a new server" xml:space="preserve">
-    <value>自行主機新伺服器</value>
+    <value>自架設新伺服器</value>
   </data>
   <data name="Server Details" xml:space="preserve">
     <value>伺服器詳細資訊</value>

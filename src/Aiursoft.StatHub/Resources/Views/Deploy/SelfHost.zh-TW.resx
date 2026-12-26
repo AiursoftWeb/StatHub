@@ -109,7 +109,7 @@
     <value>手動執行</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>自行主機</value>
+    <value>自架設</value>
   </data>
   <data name="StatHub is a simple server stat statistics system. It can collect server stats and display them in a simple way." xml:space="preserve">
     <value>StatHub 是一個簡單的伺服器狀態統計系統。它能收集伺服器狀態並以簡單的方式顯示。</value>
