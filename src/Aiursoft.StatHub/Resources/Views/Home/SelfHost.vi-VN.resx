@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Triển khai</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Triển khai ở bất kỳ đâu</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Phát triển &amp; Chạy thủ công</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>Tên người dùng mặc định là:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Tên người dùng mặc định là: {0}, và mật khẩu mặc định là: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Lệnh script sau sẽ cài đặt/cập nhật ứng dụng này trên máy chủ Ubuntu của bạn. Hỗ trợ Ubuntu 25.04.</value>

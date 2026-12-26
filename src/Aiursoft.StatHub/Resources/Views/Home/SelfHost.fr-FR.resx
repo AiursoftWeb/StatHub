@@ -1,30 +1,31 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:schema id="root">
-    <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-  </xs:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>1.3</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name=".NET 10 SDK" xml:space="preserve">
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name=".NET 10 SDK" xml:space="preserve">
     <value>.NET 10 SDK</value>
   </data>
   <data name="About StatHub" xml:space="preserve">
     <value>À propos de StatHub</value>
   </data>
   <data name="Always create a personal fork before submitting PRs." xml:space="preserve">
-    <value>Créez toujours un fork personnel avant d'envoyer des Pull Requests.</value>
+    <value>Créez toujours un fork personnel avant d&apos;envoyer des Pull Requests.</value>
   </data>
   <data name="Anywhere" xml:space="preserve">
     <value>Partout</value>
@@ -50,11 +51,14 @@
   <data name="Deploy" xml:space="preserve">
     <value>Déployer</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Déployer partout</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Développement et exécution manuelle</value>
   </data>
   <data name="Execute `dotnet run` to run the app." xml:space="preserve">
-    <value>Exécutez `dotnet run` pour exécuter l'application.</value>
+    <value>Exécutez `dotnet run` pour exécuter l&apos;application.</value>
   </data>
   <data name="Execute `npm install` at `wwwroot` folder." xml:space="preserve">
     <value>Exécutez `npm install` dans le dossier `wwwroot`.</value>
@@ -63,7 +67,7 @@
     <value>Exportez les métriques brutes du serveur vers ClickHouse par lots de cinq minutes et explorez votre historique dans Grafana.</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
-    <value>D'abord, installez Docker. Ensuite, exécutez les commandes suivantes dans un shell Linux :</value>
+    <value>D&apos;abord, installez Docker. Ensuite, exécutez les commandes suivantes dans un shell Linux :</value>
   </data>
   <data name="Image" xml:space="preserve">
     <value>Image</value>
@@ -87,13 +91,13 @@
     <value>Prérequis</value>
   </data>
   <data name="Press `F5` to run the app." xml:space="preserve">
-    <value>Appuyez sur `F5` pour exécuter l'application.</value>
+    <value>Appuyez sur `F5` pour exécuter l&apos;application.</value>
   </data>
   <data name="Property" xml:space="preserve">
     <value>Propriété</value>
   </data>
   <data name="Pull Request" xml:space="preserve">
-    <value>Demande d'intégration</value>
+    <value>Demande d&apos;intégration</value>
   </data>
   <data name="Recommended" xml:space="preserve">
     <value>Recommandé</value>
@@ -120,13 +124,16 @@
     <value>StatHub est un système simple de statistiques de serveur. Il peut collecter les statistiques du serveur et les afficher de manière simple.</value>
   </data>
   <data name="That will start a web server at http://localhost:5000 and you can test the app." xml:space="preserve">
-    <value>Cela lancera un serveur web à l'adresse http://localhost:5000 et vous pourrez tester l'application.</value>
+    <value>Cela lancera un serveur web à l&apos;adresse http://localhost:5000 et vous pourrez tester l&apos;application.</value>
   </data>
   <data name="The default username is:" xml:space="preserve">
-    <value>Le nom d'utilisateur par défaut est :</value>
+    <value>Le nom d&apos;utilisateur par défaut est :</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Le nom d&apos;utilisateur par défaut est : {0}, et le mot de passe par défaut est : {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
-    <value>Le script suivant installera ou mettra à jour cette application sur votre serveur Ubuntu. Prise en charge d'Ubuntu 25.04.</value>
+    <value>Le script suivant installera ou mettra à jour cette application sur votre serveur Ubuntu. Prise en charge d&apos;Ubuntu 25.04.</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Valeur</value>
@@ -134,16 +141,11 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>Visitez http://localhost:5000.</value>
   </data>
-  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Nous sommes intéressés par vos retours ! Vous pouvez soumettre une suggestion ou une demande de fonctionnalité via le suivi des problèmes.</value>
   </data>
   <data name="and the default password is:" xml:space="preserve">
     <value>et le mot de passe par défaut est :</value>
   </data>
-  <data name="Deploy Anywhere" xml:space="preserve">
-    <value>Déployer partout</value>
-  </data>
-  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
-    <value>Le nom d'utilisateur par défaut est : {0}, et le mot de passe par défaut est : {1}.</value>
-  </data>
+
 </root>

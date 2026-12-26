@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Deploy</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Deploy di Mana Saja</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Pengembangan &amp; Jalankan Secara Manual</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>Nama pengguna default adalah:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Nama pengguna default adalah: {0}, dan kata sandi default adalah: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Skrip berikut akan menginstal/update aplikasi ini di server Ubuntu Anda. Mendukung Ubuntu 25.04.</value>

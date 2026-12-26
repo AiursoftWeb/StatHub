@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -17,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A green sample resets every timer. It also mitigates this server's incidents when automatic mitigation on green is enabled, even if green appears only briefly." xml:space="preserve">
+      <data name="A green sample resets every timer. It also mitigates this server&apos;s incidents when automatic mitigation on green is enabled, even if green appears only briefly." xml:space="preserve">
     <value>Зелений зразок скидає всі таймери. Він також пом’якшує інциденти цього сервера, якщо ввімкнено автоматичне пом’якшення за зеленого статусу, навіть якщо зелений статус з’являється лише на короткий час.</value>
   </data>
   <data name="A yellow-or-worse rule set to 35 minutes would trigger. A red-or-worse rule set to 35 minutes would not. The rules you save determine the alert severity." xml:space="preserve">
@@ -36,7 +37,7 @@
     <value>Моніторинг AlertCenter</value>
   </data>
   <data name="Configure the AlertCenter connection in Global Settings. Environment variables can override those settings. Monitoring rules do not store credentials." xml:space="preserve">
-    <value>Налаштуйте з'єднання AlertCenter в Глобальних налаштуваннях. Змінні середовища можуть перевизначати ці налаштування. Правила моніторингу не зберігають облікові дані.</value>
+    <value>Налаштуйте з&apos;єднання AlertCenter в Глобальних налаштуваннях. Змінні середовища можуть перевизначати ці налаштування. Правила моніторингу не зберігають облікові дані.</value>
   </data>
   <data name="Connection settings" xml:space="preserve">
     <value>Налаштування підключення</value>

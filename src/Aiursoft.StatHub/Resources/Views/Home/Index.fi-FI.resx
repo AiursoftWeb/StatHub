@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -38,7 +39,7 @@
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Saavuta enemmän Aiursoft Templatella</value>
   </data>
-  <data name="Aiursoft Template is our definitive choice for enterprise projects! It's built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
+  <data name="Aiursoft Template is our definitive choice for enterprise projects! It&apos;s built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
     <value>Aiursoft Template on ratkaiseva valintamme yritysprojekteihin! Se on rakennettu kehittäjille ja on kevyt mutta tehokas. Voimme ohittaa kaiken valmiin koodin todennukseen ja käyttäjien hallintaan.</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
@@ -122,7 +123,7 @@
   <data name="Frequently asked questions" xml:space="preserve">
     <value>Usein kysytyt kysymykset</value>
   </data>
-  <data name="Get up-to-the-second updates on your server's CPU, memory, disk, and network usage." xml:space="preserve">
+  <data name="Get up-to-the-second updates on your server&apos;s CPU, memory, disk, and network usage." xml:space="preserve">
     <value>Saapu uusimpiin päivityksiin palvelimesi CPU-, muisti-, levy- ja verkkokäytön suhteen.</value>
   </data>
   <data name="Go to dashboard" xml:space="preserve">
@@ -134,7 +135,7 @@
   <data name="Here are some of the answers you might be looking for." xml:space="preserve">
     <value>Tässä on joitain vastauksia, joita saatat etsiä.</value>
   </data>
-  <data name="Here's what developers from our community have to say." xml:space="preserve">
+  <data name="Here&apos;s what developers from our community have to say." xml:space="preserve">
     <value>Tässä on mitä yhteisömme kehittäjät sanovat.</value>
   </data>
   <data name="How can I get support?" xml:space="preserve">
@@ -179,7 +180,7 @@
   <data name="Live Demo" xml:space="preserve">
     <value>Live Demo</value>
   </data>
-  <data name="Low-overhead agents collect metrics without impacting your server's performance." xml:space="preserve">
+  <data name="Low-overhead agents collect metrics without impacting your server&apos;s performance." xml:space="preserve">
     <value>Vähän kuormitusta aiheuttavat agentit keräävät mittauksia ilman, että ne vaikuttavat palvelimen suorituskykyyn.</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
@@ -251,7 +252,7 @@
   <data name="Simplicity by Design" xml:space="preserve">
     <value>Yksinkertaisuus suunnittelun mukaan</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Älykäs tumma tila, joka mukautuu automaattisesti käyttäjän järjestelmäasetuksiin.</value>
   </data>
   <data name="Source code on GitHub" xml:space="preserve">
@@ -263,7 +264,7 @@
   <data name="Technical Lead" xml:space="preserve">
     <value>Tekninen Päällikkö</value>
   </data>
-  <data name="The essential tool for monitoring your servers' health and performance." xml:space="preserve">
+  <data name="The essential tool for monitoring your servers&apos; health and performance." xml:space="preserve">
     <value>Välttämätön työkalu palvelimiasi koskevan terveyden ja suorituskyvyn seurantaan.</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
@@ -317,7 +318,7 @@
   <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
     <value>Saat yhteisötukea GitHub Discussionsin kautta. Käy meidän</value>
   </data>
-  <data name="You'll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
     <value>Tarvitset .NET 10 SDK:n, npm:n ja suosikki-IDE:si, kuten Visual Studion tai JetBrains Riderin. Löydät täydellisen asennusoppaan dokumentaatiostamme.</value>
   </data>
   <data name="Your Server Status" xml:space="preserve">
