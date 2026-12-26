@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -38,7 +39,7 @@
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>使用 Aiursoft 模板成就更多</value>
   </data>
-  <data name="Aiursoft Template is our definitive choice for enterprise projects! It's built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
+  <data name="Aiursoft Template is our definitive choice for enterprise projects! It&apos;s built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
     <value>Aiursoft Template 是我們企業項目的不二之選！它專為開發者打造，輕量且功能強大，讓我們省去所有驗證與用戶管理的樣板代碼。</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
@@ -122,7 +123,7 @@
   <data name="Frequently asked questions" xml:space="preserve">
     <value>常見問題</value>
   </data>
-  <data name="Get up-to-the-second updates on your server's CPU, memory, disk, and network usage." xml:space="preserve">
+  <data name="Get up-to-the-second updates on your server&apos;s CPU, memory, disk, and network usage." xml:space="preserve">
     <value>即時獲取伺服器 CPU、記憶體、磁碟及網絡使用情況的最新更新。</value>
   </data>
   <data name="Go to dashboard" xml:space="preserve">
@@ -134,7 +135,7 @@
   <data name="Here are some of the answers you might be looking for." xml:space="preserve">
     <value>以下是您可能正在尋找的常見解答。</value>
   </data>
-  <data name="Here's what developers from our community have to say." xml:space="preserve">
+  <data name="Here&apos;s what developers from our community have to say." xml:space="preserve">
     <value>看看我們社群的開發者如何評價。</value>
   </data>
   <data name="How can I get support?" xml:space="preserve">
@@ -179,7 +180,7 @@
   <data name="Live Demo" xml:space="preserve">
     <value>即時演示</value>
   </data>
-  <data name="Low-overhead agents collect metrics without impacting your server's performance." xml:space="preserve">
+  <data name="Low-overhead agents collect metrics without impacting your server&apos;s performance." xml:space="preserve">
     <value>低開銷代理程式收集指標，不會影響您的伺服器性能。</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
@@ -251,7 +252,7 @@
   <data name="Simplicity by Design" xml:space="preserve">
     <value>簡約設計</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>智能深色模式，會自動適應使用者的系統設定。</value>
   </data>
   <data name="Source code on GitHub" xml:space="preserve">
@@ -263,7 +264,7 @@
   <data name="Technical Lead" xml:space="preserve">
     <value>技術主管</value>
   </data>
-  <data name="The essential tool for monitoring your servers' health and performance." xml:space="preserve">
+  <data name="The essential tool for monitoring your servers&apos; health and performance." xml:space="preserve">
     <value>監控伺服器健康狀況及性能的必備工具。</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
@@ -317,7 +318,7 @@
   <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
     <value>你可以透過 GitHub Discussions 獲得社群支援。請瀏覽我們的</value>
   </data>
-  <data name="You'll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
     <value>您需要安裝 .NET 10 SDK、npm 以及您偏好的 IDE（例如 Visual Studio 或 JetBrains Rider）。完整的設定指南可於說明文件中查閱。</value>
   </data>
   <data name="Your Server Status" xml:space="preserve">

@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Käynnistä</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Järjestä missä tahansa</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Kehitys &amp; manuaalinen suoritus</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>Oletus käyttäjätunnus on:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Oletuskäyttäjätunnus on: {0} ja oletussalasana on: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Seuraava skripti asentaa tai päivittää tämän sovelluksen Ubuntu-palvelimellesi. Tukee Ubuntua 25.04.</value>

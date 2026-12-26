@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Postavi</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Postavi bilo gdje</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Razvoj i ručno pokretanje</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>Zadano korisničko ime je:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Zadano korisničko ime je: {0}, a zadana lozinka je: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Sljedeći skript će instalirati/ažurirati ovu aplikaciju na vašem Ubuntu poslužitelju. Podržava Ubuntu 25.04.</value>

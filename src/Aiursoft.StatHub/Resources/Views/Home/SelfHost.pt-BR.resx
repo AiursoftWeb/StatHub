@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Implantar</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Implante em Qualquer Lugar</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Desenvolvimento e Execução Manual</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>O nome de usuário padrão é:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>O nome de usuário padrão é: {0}, e a senha padrão é: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>O script a seguir instalará/atualizará este aplicativo no seu servidor Ubuntu. Suporta Ubuntu 25.04.</value>

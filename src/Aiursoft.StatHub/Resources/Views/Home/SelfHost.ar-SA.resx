@@ -1,23 +1,24 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:schema id="root">
-    <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-  </xs:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>1.3</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name=".NET 10 SDK" xml:space="preserve">
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name=".NET 10 SDK" xml:space="preserve">
     <value>.NET 10 SDK</value>
   </data>
   <data name="About StatHub" xml:space="preserve">
@@ -49,6 +50,9 @@
   </data>
   <data name="Deploy" xml:space="preserve">
     <value>نشر</value>
+  </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>النشر في أي مكان</value>
   </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>التطوير وتشغيل يدوي</value>
@@ -125,6 +129,9 @@
   <data name="The default username is:" xml:space="preserve">
     <value>اسم المستخدم الافتراضي هو:</value>
   </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>اسم المستخدم الافتراضي هو: {0}، وكلمة المرور الافتراضية هي: {1}.</value>
+  </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>النص البرمجي التالي سيقوم بتثبيت/تحديث هذه التطبيقات على خادم Ubuntu الخاص بك. يدعم Ubuntu 25.04.</value>
   </data>
@@ -134,16 +141,11 @@
   <data name="Visit http://localhost:5000." xml:space="preserve">
     <value>قم بزيارة http://localhost:5000.</value>
   </data>
-  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>نحن مهتمون بآرائكم! يمكنك تقديم اقتراح أو طلب ميزة من خلال نظام تتبع المشكلات.</value>
   </data>
   <data name="and the default password is:" xml:space="preserve">
     <value>وكلمة المرور الافتراضية هي:</value>
   </data>
-  <data name="Deploy Anywhere" xml:space="preserve">
-    <value>النشر في أي مكان</value>
-  </data>
-  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
-    <value>اسم المستخدم الافتراضي هو: {0}، وكلمة المرور الافتراضية هي: {1}.</value>
-  </data>
+
 </root>

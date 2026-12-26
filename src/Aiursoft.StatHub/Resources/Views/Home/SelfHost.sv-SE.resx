@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Distribuera</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Deploya var som helst</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Utveckling &amp; Manuell körning</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>Standardanvändarnamn är:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Standardanvändarnamnet är: {0} och standardlösenordet är: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Följande skript kommer att installera/uppdatera denna app på din Ubuntu-server. Stöder Ubuntu 25.04.</value>

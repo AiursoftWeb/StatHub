@@ -51,6 +51,9 @@
   <data name="Deploy" xml:space="preserve">
     <value>Розгорнути</value>
   </data>
+  <data name="Deploy Anywhere" xml:space="preserve">
+    <value>Розгортайте будь-де</value>
+  </data>
   <data name="Development &amp; Manual Run" xml:space="preserve">
     <value>Розробка та ручний запуск</value>
   </data>
@@ -125,6 +128,9 @@
   </data>
   <data name="The default username is:" xml:space="preserve">
     <value>За замовчуванням ім&apos;я користувача:</value>
+  </data>
+  <data name="The default username is: {0}, and the default password is: {1}." xml:space="preserve">
+    <value>Типовий ім&apos;я користувача: {0}, а типовий пароль: {1}.</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Наступний скрипт встановить або оновить цей додаток на вашому сервері Ubuntu. Підтримується Ubuntu 25.04.</value>

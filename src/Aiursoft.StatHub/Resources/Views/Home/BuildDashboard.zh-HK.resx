@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -65,7 +66,7 @@
   <data name="Disk I/O" xml:space="preserve">
     <value>磁碟 I/O</value>
   </data>
-  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment's secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
+  <data name="For Docker, configure the same settings with environment variables such as MetricsExport__Enabled=true and MetricsExport__ConnectionString. Use your deployment&apos;s secret configuration for the real password. Inside a container, localhost refers to that container; use a reachable ClickHouse hostname." xml:space="preserve">
     <value>如使用 Docker，請透過環境變數設定相同的選項，例如 MetricsExport__Enabled=true 和 MetricsExport__ConnectionString。實際密碼請使用部署環境的秘密設定。在容器內，localhost 指的是該容器；請使用可連線的 ClickHouse 主機名稱。</value>
   </data>
   <data name="For an overview table, group by ClientId and show recent averages, peaks, and max(ReceivedTime). Avoid treating a metric chosen from tied receipt timestamps as the exact last sample." xml:space="preserve">
@@ -119,7 +120,7 @@
   <data name="Query ServerMetricsLatest for dashboards so retries do not inflate your results. HasSampleTime=1 means the agent supplied the source timestamp. Older agents use receipt time and mark HasSampleTime=0; samples in one report may share a timestamp, so their exact source timing and order are unavailable." xml:space="preserve">
     <value>請使用 ServerMetricsLatest 來建立儀表板，以免重試導致結果膨脹。HasSampleTime=1 表示代理端已提供來源時間戳記。舊版代理端會使用接收時間並標記 HasSampleTime=0；同一份報告中的樣本可能共用同一時間戳記，因此無法得知其確切的來源時間及順序。</value>
   </data>
-  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table's TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
+  <data name="Raw samples are batched every five minutes rather than reduced to five-minute averages. The initial retention is 30 days. Changing RetentionDays later does not alter an existing table&apos;s TTL. The buffer is bounded and held in memory; a restart loses samples that have not been written yet." xml:space="preserve">
     <value>原始樣本每五分鐘進行批次處理，而不會被簡化為五分鐘平均值。初始保留期限為 30 天。之後更改 RetentionDays 不會改變現有數據表的 TTL。緩衝區有大小限制並儲存在記憶體中；重新啟動將導致尚未寫入的樣本遺失。</value>
   </data>
   <data name="Samples" xml:space="preserve">
@@ -128,7 +129,7 @@
   <data name="Self Host" xml:space="preserve">
     <value>自行託管</value>
   </data>
-  <data name="Set Grafana's Query Timeout to 15 seconds. In the ClickHouse reader's settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
+  <data name="Set Grafana&apos;s Query Timeout to 15 seconds. In the ClickHouse reader&apos;s settings profile, use readonly=1 and max_threads=2, and allow max_execution_time to change in read-only mode with CHANGEABLE_IN_READONLY, as described in the official configuration guide." xml:space="preserve">
     <value>將 Grafana 的查詢逾時時間設定為 15 秒。在 ClickHouse 讀取器的設定檔案中，使用 readonly=1 及 max_threads=2，並透過 CHANGEABLE_IN_READONLY 允許 max_execution_time 在唯讀模式下變更，詳情請參閱官方設定指南。</value>
   </data>
   <data name="Set the CPU unit to Percent (0-100). Keep the time and server filters when adapting the query to other panels. All removes the server restriction; individual selections use safely quoted ClientId values." xml:space="preserve">
