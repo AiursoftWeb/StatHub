@@ -240,7 +240,7 @@
     <value>一眼掌握所有節點的狀態。在問題演變成中斷前就及時發現。</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>自行主機</value>
+    <value>自架設</value>
   </data>
   <data name="Self host your own" xml:space="preserve">
     <value>自行託管</value>

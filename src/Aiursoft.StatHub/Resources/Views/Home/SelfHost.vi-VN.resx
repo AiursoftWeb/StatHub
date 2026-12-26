@@ -25,7 +25,7 @@
     <value>Giới thiệu về StatHub</value>
   </data>
   <data name="Always create a personal fork before submitting PRs." xml:space="preserve">
-    <value>Luôn tạo một nhánh cá nhân trước khi gửi yêu cầu kéo.</value>
+    <value>Luôn tạo một bản fork cá nhân trước khi gửi Pull Request.</value>
   </data>
   <data name="Anywhere" xml:space="preserve">
     <value>Mọi nơi</value>

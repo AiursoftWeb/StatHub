@@ -25,7 +25,7 @@
     <value>关于 StatHub</value>
   </data>
   <data name="Always create a personal fork before submitting PRs." xml:space="preserve">
-    <value>提交 Pull Request 之前请始终创建个人分支。</value>
+    <value>提交 Pull Request 之前请始终创建个人 Fork。</value>
   </data>
   <data name="Anywhere" xml:space="preserve">
     <value>任意位置</value>
