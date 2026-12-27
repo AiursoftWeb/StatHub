@@ -31,7 +31,7 @@
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.45" />
-    <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.18" />
+    <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.19" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Aiursoft.StatHub.InMemory\Aiursoft.StatHub.InMemory.csproj" />
