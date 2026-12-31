@@ -16,11 +16,95 @@ namespace Aiursoft.StatHub.Controllers;
 public class MetricsController(
     InMemoryDatabase database) : ControllerBase
 {
+    // NEVER use HostString.FromUriComponent(Uri) here: on .NET 10 it appends explicit :443/:80
+    // for default ports and breaks reverse-proxied same-origin comparisons with 403.
+    // Always compare exact host, normalized default port (443/80), and non-downgradeable scheme / X-Forwarded-Proto.
+    public static bool IsAllowedWebSocketOrigin(HttpRequest request)
+    {
+        if (!request.Headers.TryGetValue("Origin", out var originValues))
+        {
+            // Non-browser WebSocket clients (e.g. CLI/tests) may omit Origin.
+            return true;
+        }
+
+        var rawOrigin = originValues.ToString().Trim();
+        if (string.IsNullOrEmpty(rawOrigin))
+        {
+            return true;
+        }
+
+        if (!Uri.TryCreate(rawOrigin, UriKind.Absolute, out var originUri))
+        {
+            return false;
+        }
+
+        var originIsHttps = string.Equals(originUri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+        var originIsHttp = string.Equals(originUri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase);
+        if (!originIsHttps && !originIsHttp)
+        {
+            return false;
+        }
+
+        if (!request.Host.HasValue ||
+            !string.Equals(originUri.Host, request.Host.Host, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var requestIsSecure = IsRequestSecure(request);
+        if (originIsHttps != requestIsSecure)
+        {
+            return false;
+        }
+
+        var defaultPort = requestIsSecure ? 443 : 80;
+        var originPort = originUri.IsDefaultPort ? (int?)null : originUri.Port;
+        var requestPort = request.Host.Port is { } port && port != defaultPort ? port : (int?)null;
+        return originPort == requestPort;
+    }
+
+    private static bool IsRequestSecure(HttpRequest request)
+    {
+        if (string.Equals(request.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(request.Scheme, "wss", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (request.Headers.TryGetValue("X-Forwarded-Proto", out var forwardedProto))
+        {
+            foreach (var rawValue in forwardedProto)
+            {
+                if (string.IsNullOrWhiteSpace(rawValue))
+                {
+                    continue;
+                }
+
+                foreach (var segment in rawValue.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    if (string.Equals(segment, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(segment, "wss", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
     private async Task StreamMetricAsync<T>(
         IAsyncObservable<T> observable,
         Func<T, string> formatter,
         TimeSpan? throttle = null)
     {
+        if (!IsAllowedWebSocketOrigin(Request))
+        {
+            Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+
         var pusher = await HttpContext.AcceptWebSocketClient();
 
         var stream = observable.InNewThread()
