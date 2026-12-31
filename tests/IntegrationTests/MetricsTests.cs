@@ -2,6 +2,7 @@
 using System.Net;
 using System.Net.WebSockets;
 using System.Text;
+using Aiursoft.StatHub.Controllers;
 using Aiursoft.StatHub.Data;
 using Aiursoft.StatHub.Entities;
 using Aiursoft.StatHub.Entities.MetricsExport;
@@ -396,5 +397,125 @@ public class MetricsTests : TestBase
         Assert.AreEqual(AgentStatus.Unknown, GetService<InMemoryDatabase>().GetClient(clientId)!.GetHealthReport().Status);
         Assert.AreEqual(0, GetService<MetricsExportBuffer>().Count);
         await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "Done", CancellationToken.None);
+    }
+
+    [TestMethod]
+    public void MetricsWebSocketOriginValidationMatrix_HandlesDefaultPortsReverseProxyAndRejections()
+    {
+        static HttpRequest BuildRequest(string scheme, string host, string? origin, string? forwardedProto = null)
+        {
+            var context = new DefaultHttpContext();
+            context.Request.Scheme = scheme;
+            context.Request.Host = new HostString(host);
+            if (origin != null)
+            {
+                context.Request.Headers.Origin = origin;
+            }
+            if (forwardedProto != null)
+            {
+                context.Request.Headers["X-Forwarded-Proto"] = forwardedProto;
+            }
+            return context.Request;
+        }
+
+        // Allowed: direct HTTPS default port & explicit :443 normalization.
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "https://stathub.aiursoft.com")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "https://stathub.aiursoft.com:443")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com:443", "https://stathub.aiursoft.com")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("wss", "stathub.aiursoft.com", "https://stathub.aiursoft.com")));
+
+        // Allowed: single-hop and multi-hop reverse proxy terminating TLS (Cloudflare -> Caddy -> Swarm).
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.aiursoft.com", "https://stathub.aiursoft.com", "https")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.aiursoft.com:443", "https://stathub.aiursoft.com", "https")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.aiursoft.com", "https://stathub.aiursoft.com", "https, http")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.aiursoft.com", "https://stathub.aiursoft.com:443", "https, http")));
+
+        // Allowed: direct HTTP default port :80, custom port, local dev, and non-browser clients omitting Origin.
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.local", "http://stathub.local")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.local:80", "http://stathub.local")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.local", "http://stathub.local:80")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "localhost:5000", "http://localhost:5000")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com:8443", "https://stathub.aiursoft.com:8443")));
+        Assert.IsTrue(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", null)));
+
+        // Rejected: HTTP downgrade on HTTPS or reverse-proxied HTTPS.
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "http://stathub.aiursoft.com")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "http://stathub.aiursoft.com", "http")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.aiursoft.com", "http://stathub.aiursoft.com", "https")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "stathub.aiursoft.com", "http://stathub.aiursoft.com", "https, http")));
+
+        // Rejected: cross-origin, cross-subdomain, cross-port, unproxied scheme mismatch, and invalid schemes.
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "https://evil.example")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "https://sub.stathub.aiursoft.com")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "https://other.aiursoft.com")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "https://stathub.aiursoft.com:8443")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("http", "localhost:5000", "https://localhost:5000")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "null")));
+        Assert.IsFalse(MetricsController.IsAllowedWebSocketOrigin(BuildRequest("https", "stathub.aiursoft.com", "javascript:alert(1)")));
+    }
+
+    [TestMethod]
+    public async Task MetricsWebSocketAllowsSameOriginAndProxiedHttpsAndRejectsCrossOriginAndDowngradeEndToEnd()
+    {
+        await LoginAsAdmin();
+        var clientId = Guid.NewGuid().ToString();
+        var endpoint = new Uri($"ws://localhost:{Port}/metrics/{clientId}/cpu.ws");
+        var httpOrigin = $"http://localhost:{Port}";
+        var httpsOrigin = $"https://localhost:{Port}";
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+
+        async Task<ClientWebSocket> ConnectAsync(string origin, string? forwardedProto = null)
+        {
+            var socket = new ClientWebSocket();
+            socket.Options.Cookies = Cookies;
+            socket.Options.SetRequestHeader("Origin", origin);
+            if (!string.IsNullOrWhiteSpace(forwardedProto))
+            {
+                socket.Options.SetRequestHeader("X-Forwarded-Proto", forwardedProto);
+            }
+            try
+            {
+                await socket.ConnectAsync(endpoint, timeout.Token);
+                return socket;
+            }
+            catch
+            {
+                socket.Dispose();
+                throw;
+            }
+        }
+
+        using (var sameOrigin = await ConnectAsync(httpOrigin))
+        {
+            Assert.AreEqual(WebSocketState.Open, sameOrigin.State);
+            await sameOrigin.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", timeout.Token);
+        }
+
+        using (var singleHop = await ConnectAsync(httpsOrigin, forwardedProto: "https"))
+        {
+            Assert.AreEqual(WebSocketState.Open, singleHop.State);
+            await singleHop.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", timeout.Token);
+        }
+
+        using (var multiHop = await ConnectAsync(httpsOrigin, forwardedProto: "https, http"))
+        {
+            Assert.AreEqual(WebSocketState.Open, multiHop.State);
+            await multiHop.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", timeout.Token);
+        }
+
+        await Assert.ThrowsExactlyAsync<WebSocketException>(async () =>
+        {
+            using var crossOrigin = await ConnectAsync("https://evil.example", forwardedProto: "https");
+        });
+
+        await Assert.ThrowsExactlyAsync<WebSocketException>(async () =>
+        {
+            using var crossSubdomain = await ConnectAsync($"https://evil.localhost:{Port}", forwardedProto: "https");
+        });
+
+        await Assert.ThrowsExactlyAsync<WebSocketException>(async () =>
+        {
+            using var downgrade = await ConnectAsync(httpOrigin, forwardedProto: "https");
+        });
     }
 }
